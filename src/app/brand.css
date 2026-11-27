@@ -1,0 +1,30 @@
+.ws-brandmark {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.ws-wordmark {
+  display: block;
+  width: 84px;
+  height: 38px;
+  object-fit: contain;
+}
+.brand-symbol.ws-symbol-holder,
+.dr-brand > .ws-symbol-holder,
+.am-brand > .ws-symbol-holder,
+.am-access-brand > .ws-symbol-holder {
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+}
+.brand .ws-wordmark {
+  width: 90px;
+  height: 41px;
+}
+@media (max-width: 640px) {
+  .brand .ws-wordmark {
+    width: 76px;
+    height: 35px;
+  }
+}

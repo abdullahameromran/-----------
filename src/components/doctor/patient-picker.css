@@ -1,0 +1,146 @@
+.dr-patient-picker {
+  min-width: 0;
+  width: 100%;
+}
+.dr-patient-search-input {
+  position: relative;
+  min-width: 0;
+}
+.dr-patient-search-input > svg {
+  position: absolute;
+  inset-inline-start: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #668797;
+  pointer-events: none;
+}
+.dr-patient-picker .dr-patient-search-input > input {
+  padding-inline: 40px;
+  text-overflow: ellipsis;
+}
+.dr-patient-search-input > button {
+  position: absolute;
+  inset-inline-end: 5px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 6px;
+  color: #567b8c;
+}
+.dr-patient-search-input > button:hover {
+  background: #edf5f8;
+}
+.dr-patient-selected {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 7px;
+  color: #487687;
+  font-size: 13px;
+  font-weight: 400;
+}
+.dr-patient-selected svg {
+  color: #258576;
+}
+.dr-patient-add {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin-top: 7px;
+  color: #587989;
+  font-size: 13px;
+  font-weight: 400;
+}
+.dr-patient-add > button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 6px 10px;
+  border: 1px solid #d5e6ed;
+  border-radius: 7px;
+  color: #1c7288;
+  background: #f2f8fa;
+  font-size: 14px;
+  font-weight: 500;
+}
+.dr-patient-add > button:hover {
+  background: #e7f3f6;
+}
+.dr-patient-add > button:focus-visible {
+  outline: 2px solid #398ba4;
+  outline-offset: 2px;
+}
+.dr-patient-menu {
+  inset: auto;
+  padding: 0;
+  border: 1px solid #c9dce6;
+  border-radius: 10px;
+  background: white;
+  box-shadow: 0 14px 38px #173d5526;
+  color: #284b5d;
+  font-family: inherit;
+  overflow: hidden;
+  z-index: 200;
+}
+.dr-patient-menu:popover-open {
+  display: flex;
+  flex-direction: column;
+}
+.dr-patient-options {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  min-height: 0;
+}
+.dr-patient-options > [role="option"] {
+  padding: 11px 14px;
+  border-bottom: 1px solid #e7eff3;
+  cursor: pointer;
+}
+.dr-patient-options > .is-highlighted,
+.dr-patient-options > [role="option"]:hover {
+  background: #edf7f9;
+}
+.dr-patient-options strong {
+  display: block;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+.dr-patient-options span {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin-top: 2px;
+  font-size: 13px;
+  color: #5b7887;
+}
+.dr-patient-options i {
+  font-style: normal;
+}
+.dr-patient-search-status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  flex-shrink: 0;
+  margin: 0;
+  padding: 12px 14px;
+  background: #f6fafc;
+  font-size: 14px;
+  line-height: 1.9;
+  color: #527587;
+}
+@media print {
+  .dr-patient-menu {
+    display: none !important;
+  }
+}

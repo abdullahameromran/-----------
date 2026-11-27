@@ -1,0 +1,999 @@
+/* Clinical names, times and controls need to stay readable at normal zoom. */
+.dr-app textarea,
+.dr-modal textarea {
+  font-family: inherit;
+  letter-spacing: normal;
+}
+.dr-instance-strip {
+  position: fixed;
+  bottom: 0;
+  right: 0;
+  width: 238px;
+  z-index: 31;
+  background: #f6fafc;
+  border-top: 1px solid #e3edf3;
+  border-left: 1px solid #e3edf3;
+  padding: 11px 15px;
+  color: #547282;
+  font-size: 12px;
+}
+.dr-instance-strip > span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.dr-instance-strip code {
+  margin-right: auto;
+  font-size: 12px;
+  color: #5a7583;
+}
+.dr-instance-strip > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: space-between;
+  margin-top: 9px;
+}
+.dr-instance-strip a,
+.dr-instance-strip button {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: #507486;
+  padding: 0;
+}
+.dr-sidebar {
+  padding-bottom: 72px;
+}
+@media (max-width: 1250px) {
+  .dr-instance-strip {
+    width: 216px;
+  }
+}
+@media (max-width: 1050px) {
+  .dr-instance-strip {
+    width: 197px;
+    padding-inline: 11px;
+  }
+}
+@media (max-width: 800px) {
+  .dr-instance-strip {
+    position: static;
+    width: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 16px;
+    margin-right: 0;
+  }
+  .dr-instance-strip > span {
+    gap: 7px;
+  }
+  .dr-instance-strip > div {
+    margin: 0;
+  }
+  .dr-instance-strip code {
+    display: none;
+  }
+  .dr-sidebar {
+    padding-bottom: 0;
+  }
+}
+.dr-sidebar nav > a {
+  font-size: 16px;
+  color: #5b7683;
+}
+.dr-sidebar nav > a.is-active {
+  color: #217b98;
+}
+.dr-clinic-switch strong,
+.dr-doctor-card strong {
+  font-size: 14px;
+  color: #527587;
+}
+.dr-page-heading p {
+  font-size: 16px;
+  color: #5b7482;
+}
+.dr-eyebrow {
+  font-size: 14px;
+  color: #5b7582;
+}
+.dr-btn {
+  font-size: 14px;
+}
+.dr-table {
+  font-size: 14px;
+}
+.dr-table th {
+  font-size: 14px;
+  color: #577280;
+}
+.dr-table td {
+  color: #587684;
+}
+.dr-person strong {
+  font-size: 16px;
+  color: #426676;
+}
+.dr-person small {
+  font-size: 12px;
+  color: #597483;
+}
+.dr-phone,
+.dr-time {
+  font-size: 16px;
+  color: #587684;
+}
+.dr-status {
+  font-size: 12px;
+  padding: 4px 9px;
+}
+.dr-status-scheduled {
+  color: #527691;
+}
+.dr-status-waiting {
+  color: #7e6f48;
+}
+.dr-status-in_progress {
+  color: #626f94;
+}
+.dr-status-completed,
+.dr-status-active {
+  color: #517868;
+}
+.dr-status-draft {
+  color: #7e7153;
+}
+.dr-status-cancelled,
+.dr-status-no_show,
+.dr-status-archived {
+  color: #5e7380;
+}
+.dr-type-label {
+  font-size: 14px;
+  color: #577584;
+}
+.dr-table-action {
+  font-size: 14px;
+  color: #49758a;
+  padding: 7px 9px;
+}
+.dr-cell-small {
+  font-size: 12px;
+  color: #587383;
+}
+.dr-stat > div > span {
+  font-size: 14px;
+  color: #5a7483;
+}
+.dr-stat small {
+  font-size: 12px;
+  color: #577280;
+}
+.dr-card-heading h2 {
+  font-size: 16px;
+  color: #3e687c;
+}
+.dr-card-heading p {
+  font-size: 14px;
+  color: #557180;
+}
+.dr-card-heading > a,
+.dr-card-heading > button {
+  font-size: 14px;
+  color: #487589;
+}
+.dr-search > input,
+.dr-toolbar > select,
+.dr-toolbar > input {
+  font-size: 14px;
+}
+.dr-segmented > button {
+  font-size: 14px;
+}
+.dr-waiting-person strong {
+  font-size: 14px;
+  color: #53778a;
+}
+.dr-waiting-person small {
+  font-size: 12px;
+  color: #577585;
+}
+.dr-summary-block > span {
+  font-size: 14px;
+  color: #567485;
+}
+.dr-summary-block p {
+  font-size: 16px;
+  color: #507387;
+}
+.dr-patient-info strong,
+.dr-patient-info a {
+  font-size: 14px;
+  color: #54768a;
+}
+.dr-patient-info > div > span {
+  font-size: 14px;
+}
+.dr-field {
+  font-size: 14px;
+  color: #54768b;
+}
+.dr-field > small {
+  font-size: 12px;
+  color: #527284;
+}
+.dr-body-copy {
+  font-size: 14px;
+}
+.dr-file-info > strong {
+  font-size: 16px;
+  color: #4f758b;
+}
+.dr-file-info > small,
+.dr-file-info > a {
+  font-size: 14px;
+}
+.dr-file-info > p {
+  font-size: 14px;
+  color: #547588;
+}
+.dr-diagnosis-cell {
+  font-size: 16px;
+  color: #50758b;
+}
+.dr-visit-timeline strong {
+  font-size: 16px;
+  color: #50768b;
+}
+.dr-visit-timeline p {
+  font-size: 14px;
+  color: #587686;
+}
+.dr-visit-timeline small {
+  font-size: 12px;
+}
+.dr-audit-description strong,
+.dr-audit-table td {
+  font-size: 14px;
+}
+.dr-toolbar-count,
+.dr-calendar-legend {
+  font-size: 14px;
+}
+.dr-backup-card > p,
+.dr-storage-card > p,
+.dr-report-notes p {
+  font-size: 14px;
+  color: #547588;
+}
+.dr-storage-info > span {
+  font-size: 14px;
+  color: #517285;
+}
+.dr-storage-info strong {
+  color: #4c738a;
+}
+.dr-allergy strong {
+  font-size: 14px;
+}
+.dr-allergy span {
+  font-size: 14px;
+}
+.dr-error {
+  font-size: 14px;
+}
+.dr-modal input,
+.dr-modal select,
+.dr-modal textarea {
+  font-size: 16px;
+}
+.dr-modal-heading p {
+  font-size: 14px;
+}
+.dr-modal .dr-field {
+  font-size: 14px;
+}
+.dr-calendar-event strong {
+  font-size: 14px;
+}
+.dr-calendar-event small {
+  font-size: 12px;
+}
+.dr-calendar-grid {
+  min-width: 770px;
+}
+.dr-welcome p {
+  font-size: 14px;
+  color: #537788;
+}
+.dr-welcome-art {
+  left: 145px;
+  width: 205px;
+  height: 205px;
+  bottom: 0;
+}
+.dr-settings-footnote,
+.dr-local-mode-note {
+  font-size: 14px;
+  color: #517285;
+}
+.dr-empty p {
+  font-size: 14px;
+  color: #587686;
+}
+@media (max-width: 1250px) {
+  .dr-overview-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dr-overview-aside {
+    grid-template-columns: 1fr 1fr;
+  }
+  .dr-welcome-art {
+    left: 110px;
+    opacity: 0.6;
+  }
+  .dr-welcome p {
+    font-size: 14px;
+  }
+  .dr-person strong {
+    font-size: 14px;
+  }
+  .dr-table-action {
+    font-size: 12px;
+  }
+}
+@media (max-width: 1050px) {
+  .dr-sidebar nav > a {
+    font-size: 14px;
+  }
+  .dr-btn {
+    font-size: 14px;
+  }
+  .dr-welcome-art {
+    left: 100px;
+    opacity: 0.4;
+  }
+}
+@media (max-width: 800px) {
+  .dr-sidebar nav > a {
+    font-size: 16px;
+  }
+}
+@media (max-width: 600px) {
+  .dr-page-heading p {
+    font-size: 14px;
+  }
+  .dr-eyebrow {
+    font-size: 12px;
+  }
+  .dr-btn {
+    font-size: 14px;
+  }
+  .dr-stat > div > span {
+    font-size: 14px;
+  }
+  .dr-stat small {
+    font-size: 12px;
+  }
+  .dr-person strong {
+    font-size: 16px;
+  }
+  .dr-welcome-art {
+    left: -35px;
+    width: 175px;
+    height: 175px;
+    opacity: 0.28;
+    bottom: 12px;
+  }
+  .dr-welcome p {
+    font-size: 14px;
+  }
+  .dr-card-heading h2 {
+    font-size: 16px;
+  }
+  .dr-card-heading p {
+    font-size: 12px;
+  }
+  .dr-card-heading > a,
+  .dr-card-heading > button {
+    font-size: 12px;
+  }
+  .dr-segmented > button {
+    font-size: 12px;
+  }
+  .dr-toolbar > select,
+  .dr-toolbar > input,
+  .dr-search > input {
+    font-size: 14px;
+  }
+  .dr-overview-aside {
+    grid-template-columns: 1fr;
+  }
+  .dr-table-action {
+    font-size: 14px;
+  }
+  .dr-table-appointments {
+    display: block;
+    white-space: normal;
+  }
+  .dr-table-appointments thead {
+    display: none;
+  }
+  .dr-table-appointments tbody {
+    display: block;
+  }
+  .dr-table-appointments tr {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    padding: 18px 16px;
+    border-top: 1px solid #edf3f7;
+  }
+  .dr-table-appointments td {
+    display: block;
+    padding: 0 !important;
+    border: 0 !important;
+  }
+  .dr-table-appointments td:nth-child(1) {
+    grid-column: 1/-1;
+    padding-left: 78px !important;
+  }
+  .dr-table-appointments td:nth-child(2) {
+    grid-column: 1;
+    padding-top: 3px !important;
+  }
+  .dr-table-appointments td:nth-child(3) {
+    grid-column: 2;
+    align-self: center;
+    justify-self: end;
+  }
+  .dr-table-appointments td:nth-child(4) {
+    position: absolute;
+    top: 20px;
+    left: 16px;
+  }
+  .dr-table-appointments td:nth-child(5) {
+    grid-column: 1/-1;
+    border-top: 1px solid #f0f5f8 !important;
+    padding-top: 10px !important;
+  }
+  .dr-table-appointments .dr-row-actions {
+    justify-content: flex-end;
+    gap: 10px;
+  }
+  .dr-table-appointments .dr-cell-small {
+    font-size: 12px;
+  }
+  .dr-table-appointments .dr-table-action-primary {
+    margin-left: auto;
+    padding: 8px 11px;
+  }
+  .dr-table-appointments .dr-status {
+    font-size: 12px;
+  }
+  .dr-table-appointments .dr-type-label {
+    background: #f5f8fb;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+  }
+  .dr-table-appointments .dr-time {
+    font-size: 16px;
+  }
+  .dr-table-appointments .dr-person small {
+    font-size: 12px;
+  }
+  .dr-patient-info strong,
+  .dr-patient-info a {
+    font-size: 14px;
+  }
+  .dr-patient-info > div > span {
+    font-size: 12px;
+  }
+  .dr-field,
+  .dr-modal .dr-field {
+    font-size: 14px;
+  }
+  .dr-app input,
+  .dr-app textarea,
+  .dr-app select,
+  .dr-modal input,
+  .dr-modal textarea,
+  .dr-modal select {
+    font-size: 16px;
+  }
+  .dr-search > input,
+  .dr-toolbar > input,
+  .dr-toolbar > select {
+    font-size: 14px;
+  }
+  .dr-field > small {
+    font-size: 12px;
+  }
+  .dr-vitals-grid .dr-field {
+    font-size: 14px;
+  }
+  .dr-save-bar .dr-btn {
+    font-size: 12px;
+  }
+  .dr-file-info > strong {
+    font-size: 14px;
+  }
+  .dr-file-info > small,
+  .dr-file-info > a {
+    font-size: 12px;
+  }
+  .dr-storage-card > p,
+  .dr-backup-card > p,
+  .dr-report-notes p {
+    font-size: 14px;
+  }
+  .dr-allergy strong {
+    font-size: 14px;
+  }
+  .dr-allergy span {
+    font-size: 14px;
+  }
+  .dr-visit-timeline strong {
+    font-size: 14px;
+  }
+  .dr-visit-timeline p {
+    font-size: 14px;
+  }
+  .dr-visit-timeline small {
+    font-size: 12px;
+  }
+  .dr-calendar-legend {
+    font-size: 12px;
+  }
+  .dr-body-copy {
+    font-size: 14px;
+  }
+}
+@media print {
+  .dr-app input,
+  .dr-app textarea,
+  .dr-app select {
+    font-size: 12px;
+  }
+  .dr-person strong {
+    font-size: 13px;
+  }
+  .dr-field {
+    font-size: 11px;
+  }
+}
+@media print {
+  .dr-main > .dr-page-heading,
+  .dr-visit-editor {
+    display: none !important;
+  }
+  .dr-printed-visit {
+    display: block;
+    color: #222;
+    font-size: 12px;
+  }
+  .dr-printed-visit section {
+    margin: 18px 0;
+    break-inside: avoid;
+  }
+  .dr-printed-visit h3 {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 7px;
+  }
+  .dr-printed-visit section > p {
+    line-height: 1.9;
+    white-space: pre-wrap;
+  }
+  .dr-print-patient {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 15px 0;
+    border-bottom: 1px solid #ccc;
+  }
+  .dr-print-patient > strong {
+    font-size: 16px;
+  }
+  .dr-printed-visit table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+  }
+  .dr-printed-visit td,
+  .dr-printed-visit th {
+    padding: 10px;
+    border: 1px solid #ddd;
+    text-align: right;
+    font-weight: 400;
+  }
+  .dr-print-signature {
+    margin-top: 35px;
+    font-size: 13px;
+  }
+}
+
+@media screen {
+  .dr-app {
+    --dr-ink: #203f50;
+    --dr-muted: #526b79;
+    --dr-line: #dae5eb;
+    font-size: 16px;
+  }
+  .dr-app h1,
+  .dr-app h2,
+  .dr-app h3,
+  .dr-app h4,
+  .dr-modal h2 {
+    font-weight: 600;
+    letter-spacing: 0;
+  }
+  .dr-page-heading h1 {
+    font-size: 30px;
+  }
+  .dr-page-heading p,
+  .dr-body-copy,
+  .dr-summary-block p {
+    font-size: 16px;
+    line-height: 1.9;
+  }
+  .dr-eyebrow,
+  .dr-card-heading p,
+  .dr-stat small,
+  .dr-person small,
+  .dr-cell-small {
+    font-size: 12px;
+  }
+  .dr-sidebar nav > a {
+    font-size: 16px;
+    font-weight: 500;
+  }
+  .dr-sidebar nav > a.is-active {
+    font-weight: 600;
+    background: #e3f2f5;
+  }
+  .dr-clinic-switch strong,
+  .dr-doctor-card strong {
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .dr-clinic-switch small,
+  .dr-doctor-card small {
+    font-size: 12px;
+  }
+  .dr-breadcrumb {
+    font-size: 14px;
+  }
+  .dr-btn {
+    min-height: 44px;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .dr-btn-secondary {
+    color: #365e70;
+    border-color: #cbdce5;
+  }
+  .dr-icon-btn {
+    color: #517385;
+  }
+  .dr-table {
+    font-size: 14px;
+    line-height: 1.8;
+  }
+  .dr-table th {
+    font-size: 14px;
+    font-weight: 500;
+    color: #4f6876;
+    background: #f6f9fb;
+  }
+  .dr-person strong,
+  .dr-time {
+    font-size: 16px;
+    font-weight: 600;
+    color: #254a5d;
+  }
+  .dr-status {
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .dr-status-scheduled {
+    color: #28678e;
+  }
+  .dr-status-waiting,
+  .dr-status-draft {
+    color: #8a5c13;
+  }
+  .dr-status-in_progress {
+    color: #635298;
+  }
+  .dr-status-completed,
+  .dr-status-active {
+    color: #2e7252;
+  }
+  .dr-status-cancelled,
+  .dr-status-no_show,
+  .dr-status-archived {
+    color: #586d79;
+  }
+  .dr-card-heading h2 {
+    font-size: 18px;
+  }
+  .dr-card-heading > a,
+  .dr-card-heading > button,
+  .dr-table-action {
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .dr-stat {
+    padding: 23px 21px;
+  }
+  .dr-stat > div > span {
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .dr-stat strong {
+    font-size: 36px;
+    font-weight: 600;
+    color: #254a5d;
+  }
+  .dr-stat-symbol {
+    width: 44px;
+    height: 44px;
+  }
+  .dr-recent-patients > a {
+    font-size: 14px;
+    font-weight: 500;
+    padding-block: 18px;
+  }
+  .dr-recent-patients small,
+  .dr-mini-activity small {
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.8;
+  }
+  .dr-mini-activity strong {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.8;
+  }
+  .dr-avatar {
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .dr-avatar-small {
+    font-size: 12px;
+  }
+  .dr-avatar-large {
+    font-size: 26px;
+  }
+  .dr-field,
+  .dr-modal .dr-field {
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .dr-field > small {
+    font-size: 12px;
+    font-weight: 400;
+  }
+  .dr-app input,
+  .dr-app select,
+  .dr-app textarea,
+  .dr-modal input,
+  .dr-modal select,
+  .dr-modal textarea {
+    font-size: 16px;
+  }
+  .dr-search > input,
+  .dr-toolbar > input,
+  .dr-toolbar > select {
+    font-size: 14px;
+  }
+  .dr-instance-strip {
+    font-size: 12px;
+  }
+  .dr-instance-strip a,
+  .dr-instance-strip button {
+    font-size: 12px;
+  }
+  .dr-instance-strip code {
+    font-size: 11px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 90px;
+  }
+  .dr-welcome {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 220px 88px;
+    align-items: center;
+    gap: 24px;
+    min-height: 246px;
+    padding: 24px 30px;
+    background: linear-gradient(110deg, #e2f2f6, #edf7f9);
+  }
+  .dr-welcome > div:first-child {
+    min-width: 0;
+  }
+  .dr-welcome > div:first-child > span {
+    font-size: 13px;
+    color: #3b6a7b;
+  }
+  .dr-welcome h2 {
+    font-size: 27px;
+    font-weight: 600;
+    line-height: 1.65;
+    color: #24546a;
+  }
+  .dr-welcome h2 br {
+    display: block;
+  }
+  .dr-welcome p {
+    font-size: 15px;
+    line-height: 1.9;
+    color: #466878;
+    max-width: 470px;
+  }
+  .dr-welcome a {
+    font-size: 14px;
+    font-weight: 500;
+    color: #1c6c83;
+  }
+  .dr-welcome-art {
+    position: relative;
+    inset: auto;
+    width: 220px;
+    height: 220px;
+    opacity: 1;
+  }
+  .dr-welcome-art img {
+    transform: none;
+    filter: drop-shadow(0 9px 12px #285b701a);
+  }
+  .dr-welcome-art > span {
+    inset: 5px;
+    border-color: #b8dce4;
+  }
+  .dr-welcome-date {
+    width: auto;
+    margin: 0;
+    padding: 0;
+    color: #477084;
+  }
+  .dr-welcome-date > strong {
+    font-weight: 600;
+    color: #2a6179;
+  }
+  .dr-welcome-date > span {
+    font-size: 14px;
+  }
+}
+@media screen and (max-width: 1250px) {
+  .dr-welcome {
+    grid-template-columns: minmax(0, 1fr) 185px 72px;
+    gap: 18px;
+    padding-inline: 25px;
+  }
+  .dr-welcome-art {
+    width: 185px;
+    height: 185px;
+    opacity: 1;
+  }
+  .dr-welcome h2 {
+    font-size: 25px;
+  }
+}
+@media screen and (max-width: 1050px) {
+  .dr-welcome {
+    grid-template-columns: minmax(0, 1fr) 170px;
+  }
+  .dr-welcome-art {
+    width: 170px;
+    height: 170px;
+    opacity: 1;
+  }
+  .dr-welcome-date {
+    display: none;
+  }
+}
+@media screen and (max-width: 600px) {
+  .dr-page-heading h1 {
+    font-size: 26px;
+  }
+  .dr-page-heading p {
+    font-size: 15px;
+  }
+  .dr-card-heading h2 {
+    font-size: 16px;
+  }
+  .dr-card-heading > a,
+  .dr-card-heading > button {
+    font-size: 13px;
+  }
+  .dr-stat {
+    padding: 18px 15px;
+  }
+  .dr-stat strong {
+    font-size: 32px;
+  }
+  .dr-stat > div > span {
+    font-size: 14px;
+  }
+  .dr-stat small {
+    font-size: 12px;
+    line-height: 1.8;
+  }
+  .dr-welcome {
+    grid-template-columns: minmax(0, 1fr) 112px;
+    gap: 8px 18px;
+    padding: 23px 22px 15px;
+  }
+  .dr-welcome > div:first-child {
+    grid-column: 1/-1;
+  }
+  .dr-welcome h2 {
+    font-size: 25px;
+  }
+  .dr-welcome p {
+    font-size: 15px;
+  }
+  .dr-welcome-art {
+    grid-column: 2;
+    grid-row: 2;
+    width: 112px;
+    height: 112px;
+    opacity: 1;
+  }
+  .dr-welcome-date {
+    grid-column: 1;
+    grid-row: 2;
+    display: flex;
+    justify-content: flex-start;
+    gap: 10px;
+  }
+  .dr-welcome-date > strong {
+    font-size: 34px;
+  }
+  .dr-welcome-date > svg {
+    width: 18px;
+  }
+  .dr-table-appointments .dr-status,
+  .dr-table-appointments .dr-type-label {
+    font-size: 13px;
+  }
+  .dr-table-appointments .dr-person small,
+  .dr-table-appointments .dr-cell-small {
+    font-size: 12px;
+  }
+  .dr-table-appointments .dr-table-action {
+    font-size: 14px;
+  }
+  .dr-recent-patients {
+    grid-template-columns: 1fr;
+  }
+  .dr-instance-strip a,
+  .dr-instance-strip button {
+    font-size: 12px;
+  }
+}
+
+@media (max-height: 900px) {
+  .dr-sidebar { padding-top: 16px; }
+  .dr-sidebar .dr-brand { margin-bottom: 14px; }
+  .dr-sidebar .dr-clinic-switch { padding-block: 9px; margin-bottom: 14px; }
+  .dr-sidebar .dr-nav-caption { display: none; }
+  .dr-sidebar nav { gap: 3px; }
+  .dr-sidebar nav > a { min-height: 44px; padding-block: 8px; line-height: 1.5; }
+}
+
+@media (max-height: 760px) {
+  .dr-sidebar nav > a { min-height: 40px; padding-block: 6px; }
+  .dr-sidebar .dr-sidebar-bottom { padding-top: 8px; }
+  .dr-sidebar .dr-doctor-card { padding-block: 12px; }
+}

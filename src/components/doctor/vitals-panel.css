@@ -1,0 +1,324 @@
+.dr-vitals-panel {
+  --vitals-ink: #254b5b;
+  --vitals-muted: #56717f;
+  overflow: hidden;
+  border-color: #d7e6ec;
+  box-shadow: 0 4px 20px #214f6305;
+}
+.dr-vitals-header {
+  min-height: 150px;
+  position: relative;
+  overflow: hidden;
+  padding: 20px 19px 22px;
+  background: linear-gradient(125deg, #edf8fa 0%, #f8fcfd 70%);
+  border-bottom: 1px solid #e0edf1;
+}
+.dr-vitals-title {
+  position: relative;
+  z-index: 2;
+  padding-left: 76px;
+}
+.dr-vitals-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: #5b8594;
+  margin-bottom: 6px;
+}
+.dr-app .dr-vitals-title h2 {
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--vitals-ink);
+  line-height: 1.65;
+  letter-spacing: 0;
+}
+.dr-vitals-title > p {
+  font-size: 12px;
+  line-height: 1.8;
+  color: var(--vitals-muted);
+  margin-top: 3px;
+}
+.dr-vitals-counter {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid #d9e9ed;
+  border-radius: 5px;
+  padding: 3px 7px;
+  background: #ffffffb5;
+  color: #4d7b8a;
+  font-size: 12px;
+  line-height: 1.8;
+  margin-top: 10px;
+  white-space: nowrap;
+}
+.dr-vitals-counter.is-complete {
+  background: #edf8f3;
+  color: #38765e;
+  border-color: #cce6d9;
+}
+.dr-vitals-art {
+  position: absolute;
+  left: 4px;
+  top: 20px;
+  width: 100px;
+  height: 115px;
+  pointer-events: none;
+}
+.dr-vitals-art > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 7px #286c8625);
+  transform: rotate(-9deg);
+}
+.dr-vitals-orbit {
+  position: absolute;
+  inset: 15px 6px;
+  border: 1px solid #cce6ee;
+  border-radius: 50%;
+  transform: rotate(-25deg) scaleY(0.85);
+}
+.dr-vitals-orbit-inner {
+  inset: 24px 0;
+  transform: rotate(30deg) scaleY(0.85);
+  border-color: #d8edf2;
+}
+.dr-vitals-art-plus {
+  position: absolute;
+  top: 6px;
+  left: 15px;
+  font-size: 15px;
+  font-weight: 400;
+  color: #70b0bf;
+}
+.dr-vitals-wave {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 29px;
+  color: #90c3d2;
+  opacity: 0.35;
+  pointer-events: none;
+}
+.dr-vitals-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  padding: 16px;
+  background: #fff;
+}
+.dr-vitals-reading {
+  --reading-color: #6287ab;
+  --reading-tint: #eaf3fa;
+  border: 1px solid #e3ebf0;
+  border-radius: 9px;
+  background: #fcfdfe;
+  padding: 11px 10px 9px;
+  min-width: 0;
+  transition:
+    border-color 0.18s,
+    box-shadow 0.18s,
+    background 0.18s;
+}
+.dr-vitals-reading.dr-vitals-tone-rose {
+  --reading-color: #b96e83;
+  --reading-tint: #f9edf2;
+}
+.dr-vitals-reading.dr-vitals-tone-amber {
+  --reading-color: #ad813c;
+  --reading-tint: #faf3e8;
+}
+.dr-vitals-reading.dr-vitals-tone-teal {
+  --reading-color: #448b80;
+  --reading-tint: #eaf6f1;
+}
+.dr-vitals-reading.dr-vitals-tone-violet {
+  --reading-color: #8775ad;
+  --reading-tint: #f1eef8;
+}
+.dr-vitals-reading:focus-within {
+  border-color: #91bfcf;
+  background: #fff;
+  box-shadow: 0 0 0 3px #287f9910;
+}
+.dr-vitals-reading.is-pressure {
+  grid-column: 1/-1;
+  padding: 12px 12px 10px;
+  background: linear-gradient(120deg, #f6fafc, #fff);
+}
+.dr-vitals-reading-heading {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 27px;
+}
+.dr-vitals-reading-icon {
+  display: grid;
+  place-items: center;
+  width: 27px;
+  height: 28px;
+  flex-shrink: 0;
+  border: 1px solid #ffffff;
+  border-radius: 8px;
+  background: linear-gradient(145deg, #fff, var(--reading-tint));
+  box-shadow:
+    0 2px 4px #284c5d0b,
+    inset 0 -1px 1px #284c5d05;
+  color: var(--reading-color);
+}
+.dr-app .dr-vitals-reading-heading label {
+  color: #456574;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+.dr-vitals-entered {
+  width: 16px;
+  height: 16px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  margin-right: auto;
+  border-radius: 50%;
+  background: #e7f5ee;
+  color: #43846a;
+}
+.dr-vitals-value {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  margin-top: 7px;
+  min-width: 0;
+}
+.dr-app .dr-vitals-value > input {
+  min-width: 0;
+  width: 100%;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  padding: 2px 1px;
+  color: #294f61;
+  font-size: 24px;
+  font-weight: 500;
+  font-family: inherit;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+  box-shadow: none;
+  outline-offset: 2px;
+}
+.dr-app .dr-vitals-value > input:focus {
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+}
+.dr-app .dr-vitals-value > input::placeholder {
+  font-size: 23px;
+  font-weight: 400;
+  color: #9bafb9;
+  opacity: 1;
+}
+.dr-app .dr-vitals-reading.is-pressure input {
+  font-size: 28px;
+}
+.dr-app .dr-vitals-reading.is-pressure input::placeholder {
+  font-size: 27px;
+}
+.dr-vitals-unit {
+  color: #5e7885;
+  font-size: 12px;
+  font-weight: 400;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.dr-vitals-reading.is-pressure .dr-vitals-unit {
+  font-size: 12px;
+}
+.dr-vitals-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 17px 16px;
+  color: #68838e;
+  font-size: 12px;
+  line-height: 1.8;
+}
+.dr-vitals-progress {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  flex-shrink: 0;
+}
+.dr-vitals-progress > i {
+  width: 9px;
+  height: 4px;
+  border-radius: 3px;
+  background: #e1ebef;
+  transition: background 0.2s;
+}
+.dr-vitals-progress > i.is-entered {
+  background: #6ba898;
+}
+@media (min-width: 1550px) {
+  .dr-vitals-header {
+    padding-inline: 21px;
+  }
+  .dr-vitals-fields {
+    padding: 18px;
+    gap: 12px;
+  }
+  .dr-vitals-reading {
+    padding: 12px;
+  }
+}
+@media (max-width: 600px) {
+  .dr-vitals-header {
+    min-height: 145px;
+    padding: 20px 21px;
+  }
+  .dr-vitals-title {
+    padding-left: 95px;
+  }
+  .dr-vitals-art {
+    width: 112px;
+    height: 122px;
+    left: 8px;
+    top: 10px;
+  }
+  .dr-vitals-fields {
+    padding: 17px;
+    gap: 12px;
+  }
+  .dr-vitals-reading {
+    padding: 12px;
+  }
+  .dr-app .dr-vitals-reading-heading label {
+    font-size: 14px;
+  }
+  .dr-vitals-unit {
+    font-size: 12px;
+  }
+  .dr-vitals-counter,
+  .dr-vitals-footer {
+    font-size: 12px;
+  }
+  .dr-vitals-footer {
+    padding-inline: 18px;
+  }
+  .dr-vitals-title > p {
+    font-size: 13px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dr-vitals-reading,
+  .dr-vitals-progress > i {
+    transition: none;
+  }
+}

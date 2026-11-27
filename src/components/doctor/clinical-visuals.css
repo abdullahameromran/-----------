@@ -1,0 +1,328 @@
+.dr-editor-section.dr-clinical-section,
+.dr-editor-section.dr-prescription-section {
+  padding: 0;
+}
+.dr-clinical-section {
+  container-type: inline-size;
+}
+.dr-visit-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  position: relative;
+  overflow: hidden;
+  padding: 19px 24px;
+  min-height: 132px;
+  background: linear-gradient(115deg, #f5fafc, #eef7fa);
+  border-bottom: 1px solid #dcebf1;
+}
+.dr-visit-section-copy {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+}
+.dr-app .dr-visit-section-heading h2 {
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.7;
+  color: #2a5368;
+  letter-spacing: 0;
+}
+.dr-visit-section-heading p {
+  font-size: 14px;
+  color: #577585;
+  line-height: 1.9;
+  margin-top: 4px;
+}
+.dr-visit-section-action {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+.dr-visit-illustration {
+  position: relative;
+  width: 112px;
+  height: 112px;
+  flex-shrink: 0;
+  pointer-events: none;
+}
+.dr-visit-illustration > span {
+  position: absolute;
+  inset: 13px 4px;
+  border: 1px solid #d5e8ee;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #c6e8ed24, transparent 70%);
+}
+.dr-visit-illustration > img {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 5px 6px #2b63761a);
+}
+.dr-clinical-stack {
+  display: grid;
+  gap: 16px;
+  padding: 20px;
+}
+.dr-clinical-block {
+  --clinical-accent: #4e7fa3;
+  --clinical-tint: #edf4fa;
+  --clinical-line: #dce8f2;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #e0eaf0;
+  border-inline-start: 3px solid var(--clinical-line);
+  border-radius: 10px;
+  overflow: hidden;
+  background: #fff;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+.dr-clinical-examination {
+  --clinical-accent: #418d85;
+  --clinical-tint: #edf7f3;
+  --clinical-line: #d2e8e0;
+}
+.dr-clinical-diagnosis {
+  --clinical-accent: #8370ac;
+  --clinical-tint: #f3f0fa;
+  --clinical-line: #e3dcef;
+}
+.dr-clinical-plan {
+  --clinical-accent: #aa8345;
+  --clinical-tint: #faf5eb;
+  --clinical-line: #eadfc9;
+}
+.dr-clinical-block:focus-within {
+  border-color: #bed9e4;
+  border-inline-start-color: var(--clinical-accent);
+  box-shadow: 0 0 0 3px #3285a108;
+}
+.dr-clinical-block-heading {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 15px 16px 12px;
+  background: linear-gradient(120deg, #fff, var(--clinical-tint));
+  border-bottom: 1px solid #edf2f5;
+}
+.dr-clinical-block-heading > div {
+  min-width: 0;
+}
+.dr-app .dr-clinical-block h3 {
+  font-size: 16px;
+  line-height: 1.7;
+  color: #2e5163;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.dr-clinical-block h3 > b {
+  font-size: 13px;
+  font-weight: 400;
+  color: #ae7768;
+}
+.dr-clinical-block-heading p {
+  font-size: 12px;
+  color: #657f8d;
+  line-height: 1.8;
+  margin-top: 2px;
+}
+.dr-clinical-symbol {
+  width: 44px;
+  height: 46px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  isolation: isolate;
+  perspective: 160px;
+}
+.dr-clinical-symbol > i {
+  position: absolute;
+  inset: 4px 2px 1px 5px;
+  border-radius: 12px;
+  background: var(--clinical-line);
+  transform: rotate(-9deg);
+  box-shadow: 0 4px 7px #3155670c;
+}
+.dr-clinical-symbol > span {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 42px;
+  border: 1px solid #fff;
+  border-bottom-color: var(--clinical-line);
+  border-radius: 11px;
+  background: linear-gradient(135deg, #fff 10%, var(--clinical-tint) 70%);
+  box-shadow:
+    inset 0 1px 1px #fff,
+    0 4px 6px #3155670b;
+  color: var(--clinical-accent);
+  transform: rotateY(-12deg) rotateX(9deg);
+  transition: transform 0.25s ease;
+}
+.dr-clinical-block:focus-within .dr-clinical-symbol > span {
+  transform: rotateY(0) rotateX(0) translateY(-1px);
+}
+.dr-clinical-block-body {
+  padding: 14px;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+.dr-clinical-block-body > .dr-catalog-text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 9px;
+}
+.dr-clinical-block-body textarea {
+  min-height: 102px;
+  flex: 1;
+  line-height: 1.9;
+  background: #fff;
+}
+.dr-clinical-block .dr-catalog-input > input {
+  background: #f8fbfc;
+  border-color: #dae7ee;
+  font-size: 14px;
+}
+.dr-prescription-content {
+  padding: 20px;
+}
+.dr-visit-heading-prescription {
+  background: linear-gradient(115deg, #f7fbfd, #eaf5f6);
+}
+.dr-prescription-section .dr-prescription-add {
+  min-height: 44px;
+  padding: 8px 12px;
+  border-color: #bfd9e3;
+  color: #2b7086;
+  font-size: 14px;
+  background: #ffffffc9;
+}
+.dr-prescription-section .dr-prescription-search {
+  border-radius: 10px;
+  padding: 16px;
+  background: #f3f9fb;
+  border-color: #d8e8ee;
+}
+.dr-prescription-section .dr-prescription-search > span {
+  font-size: 14px;
+  color: #476e80;
+  line-height: 1.8;
+}
+.dr-prescription-section .dr-medication {
+  padding: 16px 13px;
+  border-color: #dce8ee;
+  border-radius: 10px;
+  background: linear-gradient(120deg, #fbfdfe, #f6fafb);
+}
+.dr-prescription-section .dr-medication > span {
+  border: 1px solid #d9e7ee;
+  background: linear-gradient(135deg, #fff, #e7f2f7);
+  color: #50788f;
+  box-shadow: 0 2px 5px #284f6408;
+}
+.dr-prescription-section .dr-inline-empty {
+  border: 1px dashed #d4e4ed;
+  border-radius: 9px;
+  background: #fcfefe;
+  padding: 20px;
+  font-size: 14px;
+  line-height: 1.9;
+  color: #617c8c;
+}
+@container (min-width:760px) {
+  .dr-clinical-stack {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .dr-visit-section-heading {
+    padding: 17px 18px;
+    gap: 12px;
+    min-height: 120px;
+  }
+  .dr-app .dr-visit-section-heading h2 {
+    font-size: 20px;
+  }
+  .dr-visit-section-heading p {
+    font-size: 13px;
+  }
+  .dr-visit-illustration {
+    width: 86px;
+    height: 100px;
+  }
+  .dr-clinical-stack {
+    padding: 15px;
+    gap: 14px;
+  }
+  .dr-clinical-block-heading {
+    padding: 14px 12px 11px;
+    gap: 10px;
+  }
+  .dr-clinical-symbol {
+    width: 39px;
+    height: 42px;
+  }
+  .dr-clinical-symbol > span {
+    width: 36px;
+    height: 38px;
+  }
+  .dr-clinical-symbol svg {
+    width: 22px;
+    height: 22px;
+  }
+  .dr-app .dr-clinical-block h3 {
+    font-size: 15px;
+  }
+  .dr-clinical-block-heading p {
+    font-size: 12px;
+  }
+  .dr-clinical-block-body {
+    padding: 12px;
+  }
+  .dr-prescription-content {
+    padding: 15px;
+  }
+  .dr-prescription-section .dr-prescription-search {
+    padding: 13px;
+  }
+  .dr-prescription-section .dr-prescription-search > span {
+    font-size: 14px;
+  }
+  .dr-prescription-section .dr-medication {
+    padding: 13px 10px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dr-visit-illustration > img {
+    animation: dr-visit-art-float 8s ease-in-out infinite;
+  }
+}
+@keyframes dr-visit-art-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-3px) rotate(1deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dr-clinical-block,
+  .dr-clinical-symbol > span {
+    transition: none;
+  }
+  .dr-clinical-block:focus-within .dr-clinical-symbol > span {
+    transform: none;
+  }
+}

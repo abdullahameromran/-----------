@@ -1,0 +1,193 @@
+.dr-animated-heart {
+  --heart-tilt-x: 0deg;
+  --heart-tilt-y: 0deg;
+  --heart-angle: 0deg;
+  --heart-lift: -7px;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  isolation: isolate;
+  perspective: 750px;
+}
+.dr-animated-heart.is-compact {
+  --heart-angle: -7deg;
+  --heart-lift: -4px;
+}
+.dr-heart-tilt,
+.dr-heart-float {
+  width: 100%;
+  height: 100%;
+}
+.dr-heart-tilt {
+  position: relative;
+  z-index: 1;
+  transform: rotateX(var(--heart-tilt-x)) rotateY(var(--heart-tilt-y));
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.3, 1);
+  transform-style: preserve-3d;
+}
+.dr-heart-float {
+  animation: dr-heart-float 6s ease-in-out infinite;
+}
+.dr-animated-heart .dr-heart-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform-origin: 52% 56%;
+  filter: drop-shadow(0 9px 9px #286c8625);
+  animation: dr-heartbeat 3.2s ease-in-out infinite;
+}
+.dr-heart-glow {
+  position: absolute;
+  inset: 12% 8% 10%;
+  border-radius: 50%;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse, #a3dce52e, transparent 70%);
+  animation: dr-heart-glow 6s ease-in-out infinite;
+}
+.dr-heart-shadow {
+  position: absolute;
+  bottom: 1%;
+  left: 27%;
+  width: 46%;
+  height: 6%;
+  border-radius: 50%;
+  pointer-events: none;
+  background: #306d8b20;
+  filter: blur(5px);
+  animation: dr-heart-shadow 6s ease-in-out infinite;
+}
+.dr-vitals-art > .dr-animated-heart {
+  position: absolute;
+  inset: 0;
+  pointer-events: auto;
+}
+.dr-vitals-wave path {
+  stroke-dasharray: 380;
+  animation: dr-wave-reveal 7s ease-in-out infinite;
+}
+.dr-vitals-entered {
+  animation: dr-vitals-check 0.22s ease-out;
+}
+.dr-stat {
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+.dr-stat-symbol {
+  transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+@media (hover: hover) and (pointer: fine) {
+  .dr-animated-heart:hover .dr-heart-image {
+    animation-duration: 2.7s;
+  }
+  .dr-stat:hover {
+    transform: translateY(-3px);
+    border-color: #c7dde6;
+    box-shadow: 0 8px 22px #254e650b;
+  }
+  .dr-stat:hover .dr-stat-symbol {
+    transform: translateY(-2px) rotate(-5deg) scale(1.04);
+  }
+}
+.dr-animated-heart[data-motion-active="false"] .dr-heart-float,
+.dr-animated-heart[data-motion-active="false"] .dr-heart-image,
+.dr-animated-heart[data-motion-active="false"] .dr-heart-glow,
+.dr-animated-heart[data-motion-active="false"] .dr-heart-shadow {
+  animation-play-state: paused;
+}
+@keyframes dr-heartbeat {
+  0%,
+  30%,
+  100% {
+    transform: scale(1);
+  }
+  8% {
+    transform: scale(1.045);
+  }
+  15% {
+    transform: scale(1);
+  }
+  22% {
+    transform: scale(1.025);
+  }
+}
+@keyframes dr-heart-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--heart-angle));
+  }
+  50% {
+    transform: translateY(var(--heart-lift))
+      rotate(calc(var(--heart-angle) + 2deg));
+  }
+}
+@keyframes dr-heart-shadow {
+  0%,
+  100% {
+    transform: scaleX(1);
+    opacity: 0.65;
+  }
+  50% {
+    transform: scaleX(0.82);
+    opacity: 0.35;
+  }
+}
+@keyframes dr-heart-glow {
+  0%,
+  100% {
+    opacity: 0.6;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+@keyframes dr-wave-reveal {
+  0%,
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0.8;
+  }
+  50% {
+    stroke-dashoffset: 45;
+    opacity: 0.45;
+  }
+}
+@keyframes dr-vitals-check {
+  from {
+    transform: scale(0.7);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dr-animated-heart .dr-heart-float,
+  .dr-animated-heart .dr-heart-image,
+  .dr-animated-heart .dr-heart-glow,
+  .dr-animated-heart .dr-heart-shadow,
+  .dr-vitals-wave path,
+  .dr-vitals-entered {
+    animation: none !important;
+  }
+  .dr-animated-heart .dr-heart-tilt,
+  .dr-animated-heart .dr-heart-float,
+  .dr-animated-heart .dr-heart-image {
+    transform: none;
+    transition: none;
+  }
+  .dr-stat,
+  .dr-stat-symbol {
+    transition: none;
+  }
+  .dr-stat:hover,
+  .dr-stat:hover .dr-stat-symbol {
+    transform: none;
+  }
+}
