@@ -1365,7 +1365,7 @@
   padding-top: 12px;
   margin-top: 15px;
 }
-.am-instance-downloads > a {
+.am-instance-downloads > :is(a, button) {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1378,7 +1378,11 @@
   border-radius: 5px;
   padding: 8px 5px;
 }
-.am-instance-downloads > a:hover {
+.am-instance-downloads > button:disabled {
+  cursor: wait;
+  opacity: .75;
+}
+.am-instance-downloads > :is(a, button:enabled):hover {
   background: #eaf5fd;
   color: #3f7796;
 }
@@ -2185,7 +2189,7 @@
 .am-status-expired {
   color: #916526;
 }
-.am-instance-downloads a {
+.am-instance-downloads :is(a, button) {
   color: #38748b;
   font-size: 14px;
 }
@@ -2303,7 +2307,7 @@
 }
 .am-instance-code,
 .am-instance-license,
-.am-instance-downloads a {
+.am-instance-downloads :is(a, button) {
   font-size: 12px;
 }
 .am-app label,

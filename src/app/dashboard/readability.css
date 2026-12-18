@@ -997,3 +997,28 @@
   .dr-sidebar .dr-sidebar-bottom { padding-top: 8px; }
   .dr-sidebar .dr-doctor-card { padding-block: 12px; }
 }
+
+/* ---- Patient prescription (A5) ---- */
+@page rx { size: A5; margin: 10mm 11mm; }
+@media print {
+  .dr-printed-rx { display: flex !important; flex-direction: column; min-height: 186mm; page: rx; color: #111; font-size: 13px; }
+  .dr-rx-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding-bottom: 10px; border-bottom: 2px solid #1a5572; }
+  .dr-rx-head h1 { font-size: 21px; font-weight: 700; color: #113c51; }
+  .dr-rx-head p { font-size: 13px; margin-top: 2px; color: #333; line-height: 1.6; }
+  .dr-rx-clinic { display: flex; flex-direction: column; align-items: flex-end; text-align: left; font-size: 11px; color: #444; gap: 2px; }
+  .dr-rx-clinic strong { font-size: 13px; color: #113c51; }
+  .dr-rx-patient { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px 16px; padding: 10px 0; border-bottom: 1px dashed #999; font-size: 12px; }
+  .dr-rx-symbol { font-family: Georgia, 'Times New Roman', serif; font-size: 30px; font-weight: 700; color: #1a5572; direction: ltr; text-align: left; margin: 10px 0 4px; }
+  .dr-rx-symbol small { font-size: 18px; }
+  .dr-rx-list { margin: 0; padding: 0 22px 0 0; flex: 1; }
+  .dr-rx-list li { margin: 0 0 13px; break-inside: avoid; }
+  .dr-rx-list strong { display: block; font-size: 15px; font-weight: 700; text-align: right; }
+  .dr-rx-list span { display: block; margin-top: 2px; font-size: 13px; color: #222; }
+  .dr-rx-follow { margin: 6px 0 10px; font-size: 12px; font-weight: 600; }
+  .dr-rx-foot { display: flex; justify-content: space-between; align-items: flex-end; padding-top: 8px; border-top: 1px solid #1a5572; font-size: 11px; color: #444; }
+  .dr-rx-foot span:first-child { padding-top: 26px; min-width: 120px; border-top: 1px dotted #777; text-align: center; margin-bottom: -2px; }
+}
+@media print {
+  /* The clinic/role strip lives outside the sidebar; never print it. */
+  .dr-instance-strip { display: none !important; }
+}

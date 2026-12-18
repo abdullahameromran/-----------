@@ -32,10 +32,14 @@
     "next-env.d.ts",
     "**/*.ts",
     "**/*.tsx",
-    ".next/types/**/*.ts",
-    ".next/dev/types/**/*.ts"
+    ".wisal-build/types/**/*.ts",
+    ".wisal-build/dev/types/**/*.ts"
   ],
   "exclude": [
-    "node_modules"
+    "node_modules",
+    ".next",
+    "data",
+    "test-data",
+    ".wisal-build/standalone"
   ]
 }

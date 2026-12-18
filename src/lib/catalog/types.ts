@@ -29,6 +29,8 @@ export interface CatalogEntry {
   pinned: boolean;
   active: boolean;
   source: "builtin" | "custom";
+  /** "eg": Egyptian-market trade name, ranked above the U.S. reference names. */
+  market?: "eg";
   updatedAt: string;
 }
 export interface CatalogResult {

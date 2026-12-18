@@ -837,6 +837,25 @@
   font-size: 12px;
   margin-top: 5px;
 }
+.dr-patient-demographics {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.dr-gender-icon {
+  flex: none;
+  padding: 4px;
+  border-radius: 50%;
+  vertical-align: middle;
+}
+.dr-gender-icon[data-gender="female"] {
+  color: #8c3e65;
+  background: #f9edf4;
+}
+.dr-gender-icon[data-gender="male"] {
+  color: #24677e;
+  background: #e9f5fa;
+}
 .dr-type-label {
   color: #57717f;
   font-size: 12px;
@@ -2581,6 +2600,47 @@
   position: sticky;
   bottom: 0;
   z-index: 1;
+}
+.dr-reminder-trigger.dr-icon-btn {
+  color: #28786c;
+  background: #eaf6f2;
+}
+.dr-reminder-content {
+  display: grid;
+  gap: 14px;
+}
+.dr-reminder-recipient {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px 12px;
+  padding: 10px 13px;
+  border: 1px solid #d9ebe6;
+  border-radius: 8px;
+  background: #f2faf7;
+  color: #355c60;
+}
+.dr-reminder-recipient span,
+.dr-reminder-recipient bdi,
+.dr-reminder-hint,
+.dr-reminder-copy-status {
+  font-size: 14px;
+}
+.dr-reminder-recipient bdi {
+  margin-inline-start: auto;
+}
+.dr-reminder-content .dr-reminder-message {
+  resize: vertical;
+  line-height: 1.85;
+}
+.dr-reminder-hint {
+  color: #507080;
+}
+.dr-reminder-copy-status {
+  color: #28786c;
+}
+.dr-reminder-actions {
+  flex-wrap: wrap;
 }
 .dr-form-section-label {
   display: flex;

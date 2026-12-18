@@ -1,0 +1,241 @@
+# Wisal curated Egyptian-market trade names. Columns: label<TAB>arabic name<TAB>active ingredient(s)<TAB>group (Arabic)
+# Starter list of common brands for fast prescribing search. Not an official EDA register, not prices, not prescribing guidance.
+# Edit this file, then run: python scripts/build-eg-catalog.py
+Panadol 500 mg Tab	بنادول	Paracetamol	مسكن وخافض حرارة
+Panadol Extra Tab	بنادول اكسترا	Paracetamol + Caffeine	مسكن وخافض حرارة
+Panadol Cold & Flu Tab	بنادول كولد اند فلو	Paracetamol + Pseudoephedrine	برد وانفلونزا
+Abimol 500 mg Tab	ابيمول	Paracetamol	مسكن وخافض حرارة
+Cetal 500 mg Tab	سيتال	Paracetamol	مسكن وخافض حرارة
+Cetal Syrup	سيتال شراب	Paracetamol	مسكن وخافض حرارة
+Paramol 500 mg Tab	بارامول	Paracetamol	مسكن وخافض حرارة
+Revanin Syrup	ريفانين شراب	Paracetamol	مسكن وخافض حرارة
+Brufen 400 mg Tab	بروفين	Ibuprofen	مسكن ومضاد التهاب
+Brufen 600 mg Tab	بروفين	Ibuprofen	مسكن ومضاد التهاب
+Brufen Syrup	بروفين شراب	Ibuprofen	مسكن وخافض حرارة
+Cataflam 50 mg Tab	كتافلام	Diclofenac potassium	مسكن ومضاد التهاب
+Cataflam Drops	كتافلام نقط	Diclofenac potassium	مسكن وخافض حرارة
+Voltaren 50 mg Tab	فولتارين	Diclofenac sodium	مسكن ومضاد التهاب
+Voltaren 75 mg Amp	فولتارين حقن	Diclofenac sodium	مسكن ومضاد التهاب
+Olfen 75 mg Amp	اولفين حقن	Diclofenac sodium	مسكن ومضاد التهاب
+Declophen 50 mg Tab	ديكلوفين	Diclofenac	مسكن ومضاد التهاب
+Ketolac 10 mg Tab	كيتولاك	Ketorolac	مسكن
+Ketolac 30 mg Amp	كيتولاك حقن	Ketorolac	مسكن
+Celebrex 200 mg Cap	سيليبركس	Celecoxib	مسكن ومضاد التهاب
+Arcoxia 90 mg Tab	اركوكسيا	Etoricoxib	مسكن ومضاد التهاب
+Mobic 15 mg Tab	موبيك	Meloxicam	مسكن ومضاد التهاب
+Feldene 20 mg Cap	فلدين	Piroxicam	مسكن ومضاد التهاب
+Ponstan Forte 500 mg Tab	بونستان فورت	Mefenamic acid	مسكن
+Novalgin 500 mg Tab	نوفالجين	Metamizole	مسكن وخافض حرارة
+Novalgin Amp	نوفالجين حقن	Metamizole	مسكن وخافض حرارة
+Tramal 50 mg Cap	ترامال	Tramadol	مسكن
+Relaxon Cap	ريلاكسون	Chlorzoxazone + Paracetamol	باسط للعضلات
+Sirdalud 2 mg Tab	سيردالود	Tizanidine	باسط للعضلات
+Augmentin 1 g Tab	اوجمنتين	Amoxicillin + Clavulanic acid	مضاد حيوي
+Augmentin 625 mg Tab	اوجمنتين	Amoxicillin + Clavulanic acid	مضاد حيوي
+Augmentin 457 mg/5 ml Susp	اوجمنتين شراب	Amoxicillin + Clavulanic acid	مضاد حيوي
+Hibiotic 1 g Tab	هايبيوتك	Amoxicillin + Clavulanic acid	مضاد حيوي
+Megamox 1 g Tab	ميجاموكس	Amoxicillin + Clavulanic acid	مضاد حيوي
+Curam 1 g Tab	كيورام	Amoxicillin + Clavulanic acid	مضاد حيوي
+Amoxil 500 mg Cap	اموكسيل	Amoxicillin	مضاد حيوي
+E-Mox 500 mg Cap	اي موكس	Amoxicillin	مضاد حيوي
+Flumox 500 mg Cap	فلوموكس	Amoxicillin + Flucloxacillin	مضاد حيوي
+Unictam 375 mg Tab	يونيكتام	Sultamicillin	مضاد حيوي
+Zithromax 500 mg Tab	زيثروماكس	Azithromycin	مضاد حيوي
+Xithrone 500 mg Cap	زيثرون	Azithromycin	مضاد حيوي
+Klacid 500 mg Tab	كلاسيد	Clarithromycin	مضاد حيوي
+Ciprobay 500 mg Tab	سيبروباي	Ciprofloxacin	مضاد حيوي
+Ciprocin 500 mg Tab	سيبروسين	Ciprofloxacin	مضاد حيوي
+Tavanic 500 mg Tab	تافانيك	Levofloxacin	مضاد حيوي
+Levoxin 500 mg Tab	ليفوكسين	Levofloxacin	مضاد حيوي
+Avalox 400 mg Tab	افالوكس	Moxifloxacin	مضاد حيوي
+Rocephin 1 g Vial	روسيفين	Ceftriaxone	مضاد حيوي
+Cefaxone 1 g Vial	سيفاكسون	Ceftriaxone	مضاد حيوي
+Cefotax 1 g Vial	سيفوتاكس	Cefotaxime	مضاد حيوي
+Zinnat 500 mg Tab	زينات	Cefuroxime	مضاد حيوي
+Zinnat 250 mg/5 ml Susp	زينات شراب	Cefuroxime	مضاد حيوي
+Suprax 400 mg Cap	سوبراكس	Cefixime	مضاد حيوي
+Velosef 500 mg Cap	فيلوسيف	Cephradine	مضاد حيوي
+Duricef 500 mg Cap	ديوريسيف	Cefadroxil	مضاد حيوي
+Vibramycin 100 mg Cap	فيبراميسين	Doxycycline	مضاد حيوي
+Flagyl 500 mg Tab	فلاجيل	Metronidazole	مضاد للطفيليات والبكتيريا اللاهوائية
+Flagyl 125 mg/5 ml Susp	فلاجيل شراب	Metronidazole	مضاد للطفيليات والبكتيريا اللاهوائية
+Amrizole 500 mg Tab	امريزول	Metronidazole	مضاد للطفيليات والبكتيريا اللاهوائية
+Macrofuran 100 mg Cap	ماكروفيوران	Nitrofurantoin	مطهر للمسالك البولية
+Uvamin Retard 100 mg Cap	يوفامين ريتارد	Nitrofurantoin	مطهر للمسالك البولية
+Antinal 200 mg Cap	انتينال	Nifuroxazide	مطهر معوي
+Antinal Susp	انتينال شراب	Nifuroxazide	مطهر معوي
+Diflucan 150 mg Cap	ديفلوكان	Fluconazole	مضاد للفطريات
+Treflucan 150 mg Cap	تريفلوكان	Fluconazole	مضاد للفطريات
+Mycostatin Oral Susp	ميكوستاتين	Nystatin	مضاد للفطريات
+Daktarin Oral Gel	دكتارين جل	Miconazole	مضاد للفطريات
+Zovirax 400 mg Tab	زوفيراكس	Acyclovir	مضاد للفيروسات
+Zovirax Cream	زوفيراكس كريم	Acyclovir	مضاد للفيروسات
+Vermox 100 mg Tab	فيرموكس	Mebendazole	طارد للديدان
+Alzental 200 mg Tab	الزنتال	Albendazole	طارد للديدان
+Nanazoxid 500 mg Tab	نانازوكسيد	Nitazoxanide	مضاد للطفيليات
+Nanazoxid Susp	نانازوكسيد شراب	Nitazoxanide	مضاد للطفيليات
+Distocide 600 mg Tab	ديستوسيد	Praziquantel	طارد للديدان
+Nexium 40 mg Tab	نيكسيوم	Esomeprazole	مثبط لحموضة المعدة
+Nexium 20 mg Tab	نيكسيوم	Esomeprazole	مثبط لحموضة المعدة
+Controloc 40 mg Tab	كونترولوك	Pantoprazole	مثبط لحموضة المعدة
+Pantoloc 40 mg Tab	بانتولوك	Pantoprazole	مثبط لحموضة المعدة
+Risek 20 mg Cap	ريسك	Omeprazole	مثبط لحموضة المعدة
+Antodine 20 mg Tab	انتودين	Famotidine	مثبط لحموضة المعدة
+Gaviscon Liquid	جافيسكون	Sodium alginate + Antacid	مضاد للحموضة
+Motilium 10 mg Tab	موتيليوم	Domperidone	مضاد للقيء
+Motilium Susp	موتيليوم شراب	Domperidone	مضاد للقيء
+Motinorm 10 mg Tab	موتينورم	Domperidone	مضاد للقيء
+Primperan 10 mg Tab	بريمبران	Metoclopramide	مضاد للقيء
+Primperan Amp	بريمبران حقن	Metoclopramide	مضاد للقيء
+Zofran 8 mg Tab	زوفران	Ondansetron	مضاد للقيء
+Buscopan 10 mg Tab	بوسكوبان	Hyoscine butylbromide	مضاد للتقلصات
+Buscopan Amp	بوسكوبان حقن	Hyoscine butylbromide	مضاد للتقلصات
+Visceralgine Tab	فيسيرالجين	Tiemonium	مضاد للتقلصات
+Colospasmin Forte Tab	كولوسبازمين فورت	Mebeverine	مضاد للتقلصات والقولون
+Duspatalin 200 mg Cap	دوسباتالين	Mebeverine	مضاد للتقلصات والقولون
+Librax Cap	ليبراكس	Chlordiazepoxide + Clidinium	القولون العصبي
+Disflatyl Tab	ديسفلاتيل	Simethicone	طارد للغازات
+Dulcolax 5 mg Tab	دولكولاكس	Bisacodyl	ملين
+Duphalac Syrup	دوفالاك	Lactulose	ملين
+Imodium 2 mg Cap	ايموديوم	Loperamide	مضاد للإسهال
+Smecta Sachets	سمكتا	Diosmectite	مضاد للإسهال
+Rehydran Sachets	ريهيدران	Oral rehydration salts	محلول معالجة الجفاف
+Hepa-Merz Sachets	هيبا ميرز	L-ornithine L-aspartate	كبد
+Ursofalk 250 mg Cap	ارسوفالك	Ursodeoxycholic acid	كبد ومرارة
+Concor 5 mg Tab	كونكور	Bisoprolol	ضغط وقلب
+Concor 2.5 mg Tab	كونكور	Bisoprolol	ضغط وقلب
+Tenormin 50 mg Tab	تينورمين	Atenolol	ضغط وقلب
+Inderal 40 mg Tab	اندرال	Propranolol	ضغط وقلب
+Norvasc 5 mg Tab	نورفاسك	Amlodipine	ضغط
+Norvasc 10 mg Tab	نورفاسك	Amlodipine	ضغط
+Epilat Retard 20 mg Cap	ابيلات ريتارد	Nifedipine	ضغط
+Capoten 25 mg Tab	كابوتين	Captopril	ضغط
+Tritace 5 mg Cap	تريتاس	Ramipril	ضغط
+Coversyl 5 mg Tab	كوفرسيل	Perindopril	ضغط
+Cozaar 50 mg Tab	كوزار	Losartan	ضغط
+Diovan 80 mg Tab	ديوفان	Valsartan	ضغط
+Diovan 160 mg Tab	ديوفان	Valsartan	ضغط
+Co-Diovan 160/12.5 mg Tab	كو ديوفان	Valsartan + Hydrochlorothiazide	ضغط
+Exforge 5/160 mg Tab	اكسفورج	Amlodipine + Valsartan	ضغط
+Micardis 40 mg Tab	ميكارديس	Telmisartan	ضغط
+Aprovel 150 mg Tab	ابروفيل	Irbesartan	ضغط
+Lasix 40 mg Tab	لازكس	Furosemide	مدر للبول
+Lasix Amp	لازكس حقن	Furosemide	مدر للبول
+Aldactone 25 mg Tab	الداكتون	Spironolactone	مدر للبول
+Natrilix SR 1.5 mg Tab	ناتريليكس	Indapamide	ضغط
+Isoptin 80 mg Tab	ايزوبتين	Verapamil	ضغط وقلب
+Plavix 75 mg Tab	بلافيكس	Clopidogrel	سيولة الدم
+Aspocid 75 mg Tab	اسبوسيد	Acetylsalicylic acid	سيولة الدم
+Aspirin Protect 100 mg Tab	اسبرين بروتكت	Acetylsalicylic acid	سيولة الدم
+Jusprin 81 mg Tab	جوسبرين	Acetylsalicylic acid	سيولة الدم
+Marevan 5 mg Tab	ماريفان	Warfarin	سيولة الدم
+Xarelto 20 mg Tab	زاريلتو	Rivaroxaban	سيولة الدم
+Eliquis 5 mg Tab	اليكويس	Apixaban	سيولة الدم
+Lipitor 20 mg Tab	ليبيتور	Atorvastatin	دهون
+Ator 20 mg Tab	اتور	Atorvastatin	دهون
+Crestor 10 mg Tab	كريستور	Rosuvastatin	دهون
+Lanoxin 0.25 mg Tab	لانوكسين	Digoxin	قلب
+Isordil 10 mg Tab	ايزورديل	Isosorbide dinitrate	قلب
+Procoralan 5 mg Tab	بروكورالان	Ivabradine	قلب
+Vastarel MR 35 mg Tab	فاستاريل	Trimetazidine	قلب
+Glucophage 500 mg Tab	جلوكوفاج	Metformin	سكر
+Glucophage 850 mg Tab	جلوكوفاج	Metformin	سكر
+Glucophage 1000 mg Tab	جلوكوفاج	Metformin	سكر
+Cidophage 500 mg Tab	سيدوفاج	Metformin	سكر
+Cidophage 850 mg Tab	سيدوفاج	Metformin	سكر
+Amaryl 2 mg Tab	اماريل	Glimepiride	سكر
+Amaryl 3 mg Tab	اماريل	Glimepiride	سكر
+Diamicron MR 60 mg Tab	دياميكرون	Gliclazide	سكر
+Januvia 100 mg Tab	جانوفيا	Sitagliptin	سكر
+Janumet 50/1000 mg Tab	جانوميت	Sitagliptin + Metformin	سكر
+Galvus 50 mg Tab	جالفس	Vildagliptin	سكر
+Galvus Met 50/1000 mg Tab	جالفس ميت	Vildagliptin + Metformin	سكر
+Forxiga 10 mg Tab	فورسيجا	Dapagliflozin	سكر
+Jardiance 10 mg Tab	جارديانس	Empagliflozin	سكر
+Jardiance 25 mg Tab	جارديانس	Empagliflozin	سكر
+Mixtard 30 HM Vial	ميكستارد	Human insulin 30/70	انسولين
+Lantus SoloStar Pen	لانتوس	Insulin glargine	انسولين
+NovoRapid FlexPen	نوفورابيد	Insulin aspart	انسولين
+Zyrtec 10 mg Tab	زيرتك	Cetirizine	حساسية
+Zyrtec Drops	زيرتك نقط	Cetirizine	حساسية
+Claritine 10 mg Tab	كلاريتين	Loratadine	حساسية
+Claritine Syrup	كلاريتين شراب	Loratadine	حساسية
+Telfast 120 mg Tab	تلفاست	Fexofenadine	حساسية
+Telfast 180 mg Tab	تلفاست	Fexofenadine	حساسية
+Aerius 5 mg Tab	ايريوس	Desloratadine	حساسية
+Aerius Syrup	ايريوس شراب	Desloratadine	حساسية
+Singulair 10 mg Tab	سينجولير	Montelukast	حساسية الصدر
+Singulair 5 mg Chewable Tab	سينجولير	Montelukast	حساسية الصدر
+Singulair 4 mg Chewable Tab	سينجولير	Montelukast	حساسية الصدر
+Ventolin 100 mcg Inhaler	فنتولين بخاخ	Salbutamol	موسع للشعب
+Farcolin Respirator Solution	فاركولين محلول	Salbutamol	موسع للشعب
+Farcolin Syrup	فاركولين شراب	Salbutamol	موسع للشعب
+Seretide Diskus 250	سيريتايد	Fluticasone + Salmeterol	ربو
+Symbicort Turbuhaler 160/4.5	سيمبيكورت	Budesonide + Formoterol	ربو
+Pulmicort Respules 0.5 mg	بلميكورت	Budesonide	ربو
+Mucosolvan 30 mg Tab	ميوكوسولفان	Ambroxol	مذيب للبلغم
+Mucosolvan Syrup	ميوكوسولفان شراب	Ambroxol	مذيب للبلغم
+Bisolvon Syrup	بيسلفون شراب	Bromhexine	مذيب للبلغم
+Toplexil Syrup	توبليكسيل	Oxomemazine combination	كحة
+Congestal Tab	كونجستال	Paracetamol + Pseudoephedrine + Chlorpheniramine	برد وانفلونزا
+Otrivin 0.1% Nasal Drops	اوتريفين	Xylometazoline	مزيل لاحتقان الأنف
+Avamys Nasal Spray	افاميس	Fluticasone furoate	حساسية الأنف
+Nasonex Nasal Spray	نازونكس	Mometasone	حساسية الأنف
+Solupred 20 mg Tab	سولوبريد	Prednisolone	كورتيزون
+Medrol 4 mg Tab	ميدرول	Methylprednisolone	كورتيزون
+Dexamethasone 8 mg/2 ml Amp	ديكساميثازون حقن	Dexamethasone	كورتيزون
+Diprofos Amp	ديبروفوس	Betamethasone	كورتيزون
+Kenacort 40 mg Amp	كيناكورت	Triamcinolone	كورتيزون
+Neurobion Tab	نيوروبيون	Vitamins B1 + B6 + B12	فيتامينات أعصاب
+Neurobion Amp	نيوروبيون حقن	Vitamins B1 + B6 + B12	فيتامينات أعصاب
+Milga Tab	ميلجا	Benfotiamine + Vitamin B6	فيتامينات أعصاب
+Depovit B12 Amp	ديبوفيت ب12	Hydroxocobalamin	فيتامين ب12
+Lyrica 75 mg Cap	ليريكا	Pregabalin	ألم الأعصاب
+Neurontin 300 mg Cap	نيورونتين	Gabapentin	ألم الأعصاب
+Tegretol 200 mg Tab	تجريتول	Carbamazepine	مضاد للصرع
+Depakine Chrono 500 mg Tab	ديباكين كرونو	Sodium valproate	مضاد للصرع
+Keppra 500 mg Tab	كيبرا	Levetiracetam	مضاد للصرع
+Cipralex 10 mg Tab	سيبرالكس	Escitalopram	مضاد للاكتئاب
+Lustral 50 mg Tab	لوسترال	Sertraline	مضاد للاكتئاب
+Prozac 20 mg Cap	بروزاك	Fluoxetine	مضاد للاكتئاب
+Xanax 0.5 mg Tab	زاناكس	Alprazolam	مهدئ
+Stilnox 10 mg Tab	ستيلنوكس	Zolpidem	منوم
+Betaserc 16 mg Tab	بيتاسيرك	Betahistine	دوخة ودوار
+Betaserc 24 mg Tab	بيتاسيرك	Betahistine	دوخة ودوار
+Stugeron 25 mg Tab	ستوجيرون	Cinnarizine	دوخة ودوار
+Feroglobin B12 Cap	فيروجلوبين	Iron + Vitamin B12 + Folic acid	أنيميا
+Folic Acid 5 mg Tab	فوليك اسيد	Folic acid	فيتامين
+Osteocare Tab	اوستيوكير	Calcium + Vitamin D	كالسيوم
+Devarol-S 200,000 IU Amp	ديفارول اس	Cholecalciferol	فيتامين د
+Vidrop Drops	فيدروب	Cholecalciferol	فيتامين د
+One-Alpha 1 mcg Cap	وان الفا	Alfacalcidol	فيتامين د
+Pharmaton Cap	فارماتون	Multivitamins + Ginseng	فيتامينات
+Centrum Tab	سنتروم	Multivitamins + Minerals	فيتامينات
+Eltroxin 50 mcg Tab	التروكسين	Levothyroxine	غدة درقية
+Eltroxin 100 mcg Tab	التروكسين	Levothyroxine	غدة درقية
+Euthyrox 50 mcg Tab	يوثيروكس	Levothyroxine	غدة درقية
+Euthyrox 100 mcg Tab	يوثيروكس	Levothyroxine	غدة درقية
+Neo-Mercazole 5 mg Tab	نيوميركازول	Carbimazole	غدة درقية
+Omnic 0.4 mg Cap	اومنيك	Tamsulosin	بروستاتا
+Urosolvine Effervescent Granules	يوروسولفين	Potassium citrate combination	مسالك بولية
+Cialis 20 mg Tab	سياليس	Tadalafil	ذكورة
+Duphaston 10 mg Tab	دوفاستون	Dydrogesterone	نساء
+Utrogestan 200 mg Cap	يوتروجستان	Progesterone	نساء
+Primolut-N 5 mg Tab	بريمولوت ان	Norethisterone	نساء
+Clomid 50 mg Tab	كلوميد	Clomiphene	نساء
+Methergin 0.125 mg Tab	ميثرجين	Methylergometrine	نساء
+Fucidin Cream	فيوسيدين كريم	Fusidic acid	جلدية
+Fucicort Cream	فيوسيكورت	Fusidic acid + Betamethasone	جلدية
+Garamycin Cream	جاراميسين كريم	Gentamicin	جلدية
+Betnovate Cream	بيتنوفيت	Betamethasone valerate	جلدية
+Dermovate Cream	ديرموفيت	Clobetasol	جلدية
+Elica Cream	اليكا	Mometasone	جلدية
+Daktacort Cream	داكتاكورت	Miconazole + Hydrocortisone	جلدية
+Canesten Cream	كانستين	Clotrimazole	جلدية
+Bepanthen Cream	بيبانثين	Dexpanthenol	جلدية
+MEBO Ointment	ميبو	Moist exposed burn ointment	حروق
+Dermazin Cream	ديرمازين	Silver sulfadiazine	حروق
+Tobradex Eye Drops	توبرادكس	Tobramycin + Dexamethasone	عيون
+Tobrex Eye Drops	توبركس	Tobramycin	عيون
+Vigamox Eye Drops	فيجاموكس	Moxifloxacin	عيون
+Systane Ultra Eye Drops	سيستين الترا	Lubricant eye drops	عيون

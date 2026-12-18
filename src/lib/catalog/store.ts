@@ -50,16 +50,24 @@ async function baseEntries(category: CatalogCategory) {
   if (!promise) {
     promise =
       category === "medications"
-        ? readJson<{ version: number; entries: CatalogEntry[] }>(
-            path.join(process.cwd(), "public", "catalogs", "medications.json"),
-          ).then((data) => {
+        ? Promise.all(
+            ["medications-eg.json", "medications.json"].map((name) =>
+              readJson<{ version: number; entries: CatalogEntry[] }>(
+                path.join(process.cwd(), "public", "catalogs", name),
+              ),
+            ),
+          ).then((files) => {
             if (
-              data.version !== 1 ||
-              !Array.isArray(data.entries) ||
-              !data.entries.length
+              files.some(
+                (data) =>
+                  data.version !== 1 ||
+                  !Array.isArray(data.entries) ||
+                  !data.entries.length,
+              )
             )
               throw new ClinicError("كتالوج الأدوية المحلي غير مكتمل.", 500);
-            return data.entries;
+            // Egyptian trade names first; they share the search with the U.S. reference list.
+            return files.flatMap((data) => data.entries);
           })
         : Promise.resolve(defaultEntries(category));
     baseCache.set(category, promise);
@@ -160,6 +168,7 @@ export function searchCatalog(
     });
     const score = (entry: CatalogEntry) =>
       (entry.pinned ? 20 : 0) +
+      (entry.market === "eg" ? 150 : 0) +
       (query && normalized(entry.label) === query ? 1000 : 0) +
       (query && normalized(entry.label).startsWith(query) ? 100 : 0);
     matches.sort(

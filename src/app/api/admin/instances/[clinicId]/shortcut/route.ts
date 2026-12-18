@@ -40,21 +40,13 @@ export async function GET(
     const port =
       new URL(`http://${request.headers.get("host")}`).port || "3000";
     await run(
-      "powershell.exe",
+      process.execPath,
       [
-        "-NoProfile",
-        "-ExecutionPolicy",
-        "Bypass",
-        "-WindowStyle",
-        "Hidden",
-        "-File",
-        path.join(process.cwd(), "scripts", "Create-WisalShortcut.ps1"),
-        "-ClinicId",
+        path.join(process.cwd(), "scripts", "wisal-launcher.cjs"),
+        "install",
         clinicId,
-        "-OutputPath",
-        target,
-        "-Port",
         port,
+        target,
       ],
       { windowsHide: true, timeout: 20000 },
     );

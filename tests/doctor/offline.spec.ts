@@ -1,5 +1,5 @@
 import { test, expect, request as playwrightRequest } from "@playwright/test";
-import { execFile, spawn, type ChildProcess } from "node:child_process";
+import { execFile, spawn } from "node:child_process";
 import { promisify } from "node:util";
 import {
   mkdtemp,
@@ -12,6 +12,7 @@ import {
 import { randomUUID } from "node:crypto";
 import path from "node:path";
 import os from "node:os";
+import { createServer } from "node:net";
 
 const exec = promisify(execFile);
 const password = "Offline-Doctor-2026!";
@@ -24,6 +25,7 @@ const exists = async (file: string) =>
 test("exported Windows package runs independently offline and accepts only its signed renewal files", async ({
   request,
   browser,
+  page: admin,
 }) => {
   test.skip(
     process.platform !== "win32",
@@ -56,7 +58,7 @@ test("exported Windows package runs independently offline and accepts only its s
       email: "",
       plan: "professional",
       status: "active",
-      expiresOn: "",
+      expiresOn: "2098-12-31",
       notes: "",
       password,
     },
@@ -98,41 +100,47 @@ test("exported Windows package runs independently offline and accepts only its s
       originals: [],
     }),
   );
-  const exported = await request.get(`/api/admin/instances/${id}/package`, {
-    timeout: 240000,
-  });
-  expect(
-    exported.ok(),
-    exported.ok() ? "" : await exported.text(),
-  ).toBeTruthy();
+  await admin.context().addCookies((await request.storageState()).cookies);
+  await admin.goto("/admin/instances");
+  const card = (code: string) => admin.locator(".am-instance-card").filter({ hasText: "WSL / " + code });
+  await card("local").getByRole("button", { name: "حزمة تشغيل" }).click();
+  await expect(card("local").getByRole("alert")).toContainText("كلمة مرور الطبيب");
+  await expect(admin).toHaveURL(/\/admin\/instances$/);
+  const outcome = Promise.race([
+    admin.waitForEvent("download", { timeout: 240000 }),
+    card(id).getByRole("alert").waitFor({ timeout: 240000 }).then(async () => {
+      throw Error(await card(id).getByRole("alert").innerText());
+    }),
+  ]);
+  await card(id).getByRole("button", { name: "حزمة تشغيل" }).click();
+  const exported = await outcome;
+  expect(exported.suggestedFilename()).toBe(`wisal-${id}-offline.zip`);
   // Extract outside the project so missing dependencies cannot resolve from its node_modules.
   const temporary = await mkdtemp(
     path.join(os.tmpdir(), "wisal-offline-test-"),
   );
   const archive = path.join(temporary, "client.zip");
   const destination = path.join(temporary, "نسخة العميل");
-  await writeFile(archive, await exported.body());
-  const expandScript = path.join(temporary, "expand.ps1");
-  await writeFile(
-    expandScript,
-    'param($Archive,$Destination)\n$ErrorActionPreference="Stop"\nExpand-Archive -LiteralPath $Archive -DestinationPath $Destination -Force\n',
-  );
+  await exported.saveAs(archive);
+  expect(await readdir(path.join(process.env.CLINIC_TEST_DATA_DIR!, "system", "packages"))).toEqual([]);
   await exec(
     "powershell.exe",
     [
       "-NoProfile",
-      "-ExecutionPolicy",
-      "Bypass",
-      "-File",
-      expandScript,
-      "-Archive",
-      archive,
-      "-Destination",
-      destination,
+      "-NonInteractive",
+      "-Command",
+      "$ErrorActionPreference='Stop'; Expand-Archive -LiteralPath $env:TEST_ARCHIVE -DestinationPath $env:TEST_DESTINATION",
     ],
-    { windowsHide: true, timeout: 120000 },
+    { windowsHide: true, timeout: 120000, env: { ...process.env, TEST_ARCHIVE: archive, TEST_DESTINATION: destination } },
   );
-  const app = path.join(destination, `wisal-${id}`);
+  const folder = path.join(destination, `wisal-${id}`);
+  const exe = path.join(folder, "Wisal.exe");
+  const app = path.join(folder, "app");
+  expect((await readdir(folder)).sort()).toEqual(["Wisal.exe", "app", "اقرأني-أولًا.txt"].sort());
+  const binary = await readFile(exe);
+  const pe = binary.readUInt32LE(0x3c);
+  expect(binary.readUInt16LE(pe + 24 + 68)).toBe(2); // Windows GUI, no console
+  expect(binary.includes((await readFile("public/wisal.ico")).subarray(-256))).toBe(true);
   const data = path.join(app, "data", "local-clinic");
   expect(await readdir(path.join(data, "instances"))).toEqual([id]);
   expect(await exists(path.join(data, "system", "owner.json"))).toBe(false);
@@ -141,6 +149,7 @@ test("exported Windows package runs independently offline and accepts only its s
   ).toBe(false);
   expect(await exists(path.join(app, ".env.local"))).toBe(false);
   expect(await exists(path.join(app, "runtime", "node.exe"))).toBe(true);
+  expect(await readdir(path.join(app, "scripts"))).toEqual(["wisal-launcher.cjs"]);
   expect(
     JSON.parse(
       await readFile(path.join(data, "instances", id, "settings.json"), "utf8"),
@@ -149,7 +158,36 @@ test("exported Windows package runs independently offline and accepts only its s
   const initialLicense = JSON.parse(
     await readFile(path.join(data, "instances", id, "license.json"), "utf8"),
   );
-  const port = 3112;
+  expect(initialLicense.payload).toMatchObject({
+    clinicId: id, plan: "professional", status: "active", expiresOn: "2098-12-31",
+  });
+  // Both the previously saved port (owner test server) and 3000 are busy.
+  const occupied = createServer(socket => socket.destroy());
+  await new Promise<void>((resolve, reject) => {
+    occupied.on("error", (error: NodeJS.ErrnoException) =>
+      ["EADDRINUSE", "EACCES"].includes(error.code || "") ? resolve() : reject(error));
+    occupied.listen(3000, "127.0.0.1", resolve);
+  });
+  const portFile = path.join(data, "system", "port.json");
+  await writeFile(portFile, JSON.stringify({ port: 3101 }));
+  const processHandle = spawn(exe, ["--tray"], { cwd: temporary, windowsHide: true });
+  async function readPort() {
+    if (processHandle.exitCode !== null) throw Error("Wisal.exe exited " + processHandle.exitCode);
+    return Number(JSON.parse(await readFile(portFile, "utf8")).port);
+  }
+  let port: number;
+  try {
+    await expect.poll(readPort, { timeout: 30000 }).not.toBe(3101);
+    port = await readPort();
+    expect(port).not.toBe(3000);
+    await exec(exe, ["--tray"], { cwd: temporary, windowsHide: true, timeout: 5000 });
+    expect(await readPort()).toBe(port);
+  } catch (error) {
+    processHandle.kill();
+    throw error;
+  } finally {
+    if (occupied.listening) occupied.close();
+  }
   const baseURL = `http://127.0.0.1:${port}`;
   const client = await playwrightRequest.newContext({ baseURL });
   const context = await browser.newContext();
@@ -161,29 +199,11 @@ test("exported Windows package runs independently offline and accepts only its s
     external.push(route.request().url());
     return route.abort();
   });
-  let processHandle: ChildProcess | undefined;
-  let output = "";
   try {
-    processHandle = spawn(
-      path.join(app, "runtime", "node.exe"),
-      [path.join(app, "start-server.cjs"), String(port)],
-      {
-        cwd: app,
-        env: { ...process.env, CLINIC_DATA_DIR: data },
-        windowsHide: true,
-        stdio: ["ignore", "pipe", "pipe"],
-      },
-    );
-    processHandle.stdout?.on("data", (chunk) => {
-      output += chunk;
-    });
-    processHandle.stderr?.on("data", (chunk) => {
-      output += chunk;
-    });
     await expect
       .poll(
         async () => {
-          if (processHandle?.exitCode !== null) throw new Error(output);
+          if (processHandle.exitCode !== null) throw new Error("Desktop app exited");
           return client.get("/api/health", { timeout: 1000 }).then(
             (r) => r.ok(),
             () => false,
@@ -410,29 +430,22 @@ test("exported Windows package runs independently offline and accepts only its s
     expect(external).toEqual([]);
     expect(errors).toEqual([]);
     // Verify Unicode paths in the generated shortcut without opening a browser window.
-    const shortcut = path.join(temporary, "client.lnk");
+    const shortcut = path.join(destination, "اختصار العميل.lnk");
+    const launcher = path.join(app, "scripts", "wisal-launcher.cjs");
     await exec(
-      "powershell.exe",
-      [
-        "-NoProfile",
-        "-ExecutionPolicy",
-        "Bypass",
-        "-File",
-        path.join(app, "scripts", "Create-WisalShortcut.ps1"),
-        "-ClinicId",
-        id,
-        "-OutputPath",
-        shortcut,
-        "-Port",
-        String(port),
-      ],
+      path.join(app, "runtime", "node.exe"),
+      [launcher, "install", id, String(port), shortcut],
       { windowsHide: true },
     );
     expect((await readFile(shortcut)).subarray(0, 4)).toEqual(
       Buffer.from([0x4c, 0, 0, 0]),
     );
+    expect((await readFile(shortcut)).includes(Buffer.from("Wisal.exe", "utf16le"))).toBeTruthy();
+    const ready = await exec(path.join(app, "runtime", "node.exe"),
+      [launcher, "serve", id], { windowsHide: true, timeout: 10000 });
+    expect(ready.stdout).toContain(`${baseURL}/c/${id}/dashboard`);
   } finally {
-    processHandle?.kill();
+    processHandle.kill();
     await client.dispose();
     await context.close();
   }

@@ -1,4 +1,3 @@
-import { readFile } from "node:fs/promises";
 import { apiError, privateHeaders } from "@/lib/clinic/http";
 import { ownerRequest } from "@/lib/platform/api";
 import { buildClientPackage } from "@/lib/platform/package-client";
@@ -12,8 +11,7 @@ export async function GET(
   try {
     await ownerRequest(request);
     const { clinicId } = await params;
-    const { archive } = await buildClientPackage(clinicId);
-    const bytes = await readFile(archive);
+    const bytes = await buildClientPackage(clinicId);
     return new Response(new Uint8Array(bytes), {
       headers: {
         ...privateHeaders,

@@ -13,9 +13,10 @@ import {
 import path from "node:path";
 import { ClinicError } from "./errors";
 
+// Resolve at runtime. A static path.join(process.cwd(), ...) makes Next trace
+// the owner's live clinic directory as standalone application assets on Windows.
 export const platformDirectory = path.resolve(
-  process.env.CLINIC_DATA_DIR ||
-    path.join(process.cwd(), "data", "local-clinic"),
+  process.env.CLINIC_DATA_DIR || "data/local-clinic",
 );
 const root = globalThis as typeof globalThis & {
   wisalFileQueues?: Map<string, Promise<unknown>>;

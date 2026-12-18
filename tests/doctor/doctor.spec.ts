@@ -32,6 +32,59 @@ function nextWorkingDate(state: ClinicState) {
   return date;
 }
 
+test('appointment reminder copies locally and prepares a WhatsApp draft for the correct recipient', async ({ page, request }) => {
+  const patient = await createPatient(request, 'مريض تذكير تجريبي');
+  const state = await readState(request);
+  const date = nextWorkingDate(state);
+  const updated = await action(request, 'appointment.create', {
+    patientId: patient.id, date, time: '11:25', duration: 15,
+    type: 'follow_up', status: 'scheduled', notes: 'ملاحظات لا تخرج إلى واتساب',
+  });
+  const appointment = updated.appointments.find(item => item.patientId === patient.id)!;
+  const externalRequests: string[] = [];
+  await page.context().route('https://wa.me/**', async route => {
+    externalRequests.push(route.request().url());
+    await route.abort();
+  });
+  await page.addInitScript(() => {
+    let copied = '';
+    Object.defineProperty(navigator, 'clipboard', {
+      value: {
+        writeText: async (text: string) => { copied = text; },
+        readText: async () => copied,
+      },
+    });
+  });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/c/local/dashboard/appointments');
+  await page.getByLabel('تاريخ العرض').fill(date);
+  await page.getByRole('button', { name: `تذكير موعد ${patient.name} عبر واتساب`, exact: true }).click();
+
+  const dialog = page.getByRole('dialog', { name: 'تذكير الموعد', exact: true });
+  const message = await dialog.getByRole('textbox', { name: 'نص التذكير' }).inputValue();
+  expect(message).toContain(state.settings.clinicName);
+  expect(message).toContain('١١:٢٥ ص');
+  expect(message).not.toContain(patient.name);
+  expect(message).not.toContain(appointment.notes);
+  expect(message).not.toContain(patient.allergies);
+  const link = new URL((await dialog.getByRole('link', { name: 'فتح في واتساب' }).getAttribute('href'))!);
+  expect(link.origin).toBe('https://wa.me');
+  expect(link.pathname).toBe('/201000009999');
+  expect(link.searchParams.get('text')).toBe(message);
+  await dialog.getByRole('button', { name: 'نسخ التذكير' }).click();
+  await expect(dialog.getByRole('status')).toHaveText('تم نسخ التذكير.');
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(message);
+  expect(externalRequests).toEqual([]);
+  await page.keyboard.press('Escape');
+  await expect(dialog).not.toBeVisible();
+
+  await action(request, 'appointment.status', { id: appointment.id, status: 'cancelled', expectedUpdatedAt: appointment.updatedAt });
+  await page.goto(`/c/local/dashboard/patients/${patient.id}`);
+  await page.getByRole('button', { name: /^المواعيد/ }).click();
+  await expect(page.getByText('ملغي', { exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: /عبر واتساب/ })).toHaveCount(0);
+});
+
 test('follow-up history shows the correct prior diagnosis and prescription without replacing the current visit', async ({ page, request }) => {
   const patient = await createPatient(request, 'مريض تاريخ المتابعة التجريبي');
   const other = await createPatient(request, 'مريض آخر لا يظهر في التاريخ');

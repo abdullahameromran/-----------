@@ -16,8 +16,10 @@ import {
   Pill,
   FileText,
   Upload,
+  ClipboardList,
 } from "lucide-react";
 import {
+  ageOf,
   dateLabel,
   numberLabel,
   matchPatient,
@@ -198,6 +200,21 @@ export function VisitEditor({ id }: { id: string }) {
   const [error, setError] = useState("");
   const [dirty, setDirty] = useState(false);
   const [upload, setUpload] = useState(false);
+  // Which printable sheet the browser prints: the full visit record, or the patient's prescription.
+  const [printMode, setPrintMode] = useState<"visit" | "rx">("visit");
+  useEffect(() => {
+    const reset = () => setPrintMode("visit");
+    window.addEventListener("afterprint", reset);
+    return () => window.removeEventListener("afterprint", reset);
+  }, []);
+  function printSheet(mode: "visit" | "rx") {
+    if (dirty) {
+      setError("احفظ التعديلات قبل الطباعة.");
+      return;
+    }
+    setPrintMode(mode);
+    setTimeout(() => window.print(), 60);
+  }
   const formRef = useRef<HTMLFormElement>(null);
   useEffect(() => {
     const warn = (event: BeforeUnloadEvent) => {
@@ -261,8 +278,15 @@ export function VisitEditor({ id }: { id: string }) {
   }
   return (
     <>
-      {existing && patient && (
+      {existing && patient && printMode === "visit" && (
         <PrintedVisit
+          visit={existing}
+          patient={patient}
+          settings={state.settings}
+        />
+      )}
+      {existing && patient && printMode === "rx" && (
+        <PrintedPrescription
           visit={existing}
           patient={patient}
           settings={state.settings}
@@ -299,18 +323,15 @@ export function VisitEditor({ id }: { id: string }) {
       >
         <Status status={completed ? "completed" : "draft"} />
         {existing && (
-          <Button
-            variant="secondary"
-            onClick={() => {
-              if (dirty) {
-                setError("احفظ التعديلات قبل الطباعة.");
-                return;
-              }
-              window.print();
-            }}
-          >
-            <Printer size={17} />
+          <Button variant="secondary" onClick={() => printSheet("visit")}>
+            <ClipboardList size={17} />
             طباعة الزيارة
+          </Button>
+        )}
+        {existing && existing.medications.length > 0 && (
+          <Button onClick={() => printSheet("rx")}>
+            <Printer size={17} />
+            طباعة الروشتة
           </Button>
         )}
       </PageHeading>
@@ -699,6 +720,71 @@ export function VisitEditor({ id }: { id: string }) {
 
 function UserIcon() {
   return <Stethoscope size={19} />;
+}
+
+/** "7 أيام" -> "لمدة 7 أيام"; open-ended durations stay as written. */
+function durationPhrase(value: string) {
+  if (!value) return "";
+  return /^(لمدة|حتى|مدى|عند|باستمرار)/.test(value) ? value : `لمدة ${value}`;
+}
+
+/** The patient's copy: letterhead, name/age/date and the medications with Arabic directions. A5. */
+function PrintedPrescription({
+  visit,
+  patient,
+  settings,
+}: {
+  visit: Visit;
+  patient: Patient;
+  settings: ClinicSettings;
+}) {
+  return (
+    <article className="dr-print-only dr-printed-rx">
+      <header className="dr-rx-head">
+        <div>
+          <h1>{settings.doctorName}</h1>
+          <p>{settings.specialty}</p>
+        </div>
+        <div className="dr-rx-clinic">
+          <strong>{settings.clinicName}</strong>
+          {settings.address && <span>{settings.address}</span>}
+          {settings.phone && <span dir="ltr">{settings.phone}</span>}
+        </div>
+      </header>
+      <div className="dr-rx-patient">
+        <span>
+          الاسم: <strong>{patient.name}</strong>
+        </span>
+        {patient.dateOfBirth && <span>السن: {ageOf(patient.dateOfBirth, visit.date)}</span>}
+        <span>التاريخ: {dateLabel(visit.date)}</span>
+      </div>
+      <div className="dr-rx-symbol" aria-hidden="true">
+        R<small>x</small>
+      </div>
+      <ol className="dr-rx-list">
+        {visit.medications.map((medication, index) => (
+          <li key={index}>
+            <strong dir="ltr">{medication.name}</strong>
+            <span>
+              {[medication.dosage, medication.frequency, durationPhrase(medication.duration)]
+                .filter(Boolean)
+                .join(" — ")}
+            </span>
+          </li>
+        ))}
+      </ol>
+      {visit.followUpDate && (
+        <p className="dr-rx-follow">ميعاد المتابعة: {dateLabel(visit.followUpDate)}</p>
+      )}
+      <footer className="dr-rx-foot">
+        <span>توقيع الطبيب</span>
+        <span>
+          {settings.clinicName}
+          {settings.phone && ` · ${settings.phone}`}
+        </span>
+      </footer>
+    </article>
+  );
 }
 
 function PrintedVisit({

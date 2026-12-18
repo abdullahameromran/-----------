@@ -79,6 +79,8 @@ export function AdminPanel({
     passwordOnly?: boolean;
   } | null>(null);
   const [toast, setToast] = useState("");
+  const [packaging, setPackaging] = useState("");
+  const [packageError, setPackageError] = useState<{ id: string; message: string } | null>(null);
   const [today, setToday] = useState("");
   const refresh = useCallback(async () => {
     try {
@@ -135,6 +137,35 @@ export function AdminPanel({
   const title = nav.find((item) => item.id === section)?.label || "إدارة النسخ";
   function notify(message: string) {
     setToast(message);
+  }
+
+  async function downloadPackage(id: string) {
+    if (packaging) return;
+    setPackaging(id);
+    setPackageError(null);
+    try {
+      const response = await fetch(`/api/admin/instances/${id}/package`, { cache: "no-store" });
+      if (response.status === 401) {
+        router.refresh();
+        return;
+      }
+      if (!response.ok || !response.headers.get("content-type")?.includes("application/zip")) {
+        const problem = await response.json().catch(() => null);
+        setPackageError({ id, message: problem?.error || "تعذّر تجهيز الحزمة. حاول مرة أخرى." });
+        return;
+      }
+      const url = URL.createObjectURL(await response.blob());
+      const link = document.createElement("a");
+      link.download = `wisal-${id}-offline.zip`;
+      link.href = url;
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
+      notify("بدأ تنزيل حزمة التشغيل بملف التفعيل");
+    } catch {
+      setPackageError({ id, message: "انقطع الاتصال أثناء تنزيل الحزمة. تأكد أن وصال يعمل وحاول مجددًا." });
+    } finally {
+      setPackaging("");
+    }
   }
 
   function instanceCard(item: InstanceSummary) {
@@ -228,18 +259,23 @@ export function AdminPanel({
           </a>
         </div>
         <div className="am-instance-downloads">
-          <a
-            href={`/api/admin/instances/${item.id}/package`}
-            onClick={() => notify("جارٍ تجهيز حزمة التشغيل دون إنترنت")}
+          <button
+            type="button"
+            onClick={() => void downloadPackage(item.id)}
+            disabled={!!packaging}
+            aria-busy={packaging === item.id}
           >
-            <Package size={15} />
-            حزمة تشغيل
-          </a>
+            {packaging === item.id ? <LoaderCircle size={15} className="am-spin" /> : <Package size={15} />}
+            {packaging === item.id ? "جارٍ التجهيز…" : "حزمة تشغيل"}
+          </button>
           <a href={`/api/admin/instances/${item.id}/license`}>
             <FileKey2 size={15} />
             ملف تفعيل
           </a>
         </div>
+        {packageError?.id === item.id && (
+          <div className="am-error" role="alert">{packageError.message}</div>
+        )}
       </article>
     );
   }
