@@ -91,6 +91,7 @@ export interface AuditEntry {
   changes: string[];
 }
 export interface ClinicSettings {
+  template?: "general" | "obgyn";
   doctorName: string;
   specialty: string;
   clinicName: string;
@@ -124,6 +125,7 @@ export interface Payment {
   updatedAt: string;
 }
 export interface ClinicState {
+  obstetrics?: import("./obstetrics").CareRecord[];
   version: 1;
   revision: number;
   createdAt: string;

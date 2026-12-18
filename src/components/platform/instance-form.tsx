@@ -22,6 +22,8 @@ export function InstanceForm({
   const ref = useRef<HTMLDialogElement>(null);
   const titleId = useId();
   const [busy, setBusy] = useState(false);
+  const [template, setTemplate] = useState(instance?.template ?? "general");
+  const [specialty, setSpecialty] = useState(instance?.specialty ?? "");
   const [error, setError] = useState("");
   useEffect(() => {
     ref.current?.showModal();
@@ -136,6 +138,23 @@ export function InstanceForm({
           ) : (
             <>
               <div className="am-form-grid">
+                {!instance && (
+                  <label className="am-field-wide">
+                    نوع النسخة
+                    <select name="template" value={template} onChange={event => {
+                      const next = event.target.value === "obgyn" ? "obgyn" : "general";
+                      setTemplate(next);
+                      if (next === "obgyn") setSpecialty("نساء وتوليد");
+                      else if (specialty === "نساء وتوليد") setSpecialty("");
+                    }}>
+                      <option value="general">النسخة العامة</option>
+                      <option value="obgyn">نساء وتوليد</option>
+                    </select>
+                    <small>{template === "obgyn"
+                      ? "تضيف متابعة الحمل والسونار وتقويم الولادات والدورة والخصوبة إلى أدوات العيادة."
+                      : "أدوات العيادة المعتادة لكل التخصصات. اختَر نوع النسخة قبل الإنشاء."}</small>
+                  </label>
+                )}
                 <label>
                   اسم العيادة
                   <input
@@ -177,7 +196,8 @@ export function InstanceForm({
                     name="specialty"
                     required
                     maxLength={120}
-                    defaultValue={instance?.specialty}
+                    value={specialty}
+                    onChange={event => setSpecialty(event.target.value)}
                     placeholder="الباطنة العامة"
                   />
                 </label>

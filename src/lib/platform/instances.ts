@@ -374,6 +374,9 @@ function instanceFields(data: Input) {
 
 export async function createInstance(data: Input) {
   await ensurePlatform();
+  const template = data.template ?? "general";
+  if (template !== "obgyn" && template !== "general")
+    throw new ClinicError("نوع نسخة العيادة غير معروف.");
   const id = field(data, "id", true).toLowerCase();
   instanceDirectory(id);
   const fields = instanceFields(data);
@@ -383,6 +386,7 @@ export async function createInstance(data: Input) {
       throw new ClinicError("رمز النسخة مستخدم بالفعل. اختر رمزًا آخر.", 409);
     const instance: ClinicInstance = {
       id,
+      template,
       ...fields,
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
@@ -391,6 +395,7 @@ export async function createInstance(data: Input) {
       const state = createInitialState();
       state.settings = {
         ...state.settings,
+        template,
         clinicName: fields.name,
         doctorName: fields.doctorName,
         specialty: fields.specialty,

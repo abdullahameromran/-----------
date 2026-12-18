@@ -46,6 +46,8 @@ import { CatalogPicker, CatalogText } from "./catalog-picker";
 import { VitalsPanel } from "./vitals-panel";
 import { ClinicalField, VisitSectionHeading } from "./clinical-visuals";
 import { PatientJourney } from "./patient-journey";
+import { VisitCare } from "./obstetrics";
+import { CareForm, type CareEditor } from "./obstetrics-form";
 
 export function VisitList() {
   const { state } = useClinic();
@@ -200,6 +202,7 @@ export function VisitEditor({ id }: { id: string }) {
   const [error, setError] = useState("");
   const [dirty, setDirty] = useState(false);
   const [upload, setUpload] = useState(false);
+  const [careEditor, setCareEditor] = useState<CareEditor | null>(null);
   // Which printable sheet the browser prints: the full visit record, or the patient's prescription.
   const [printMode, setPrintMode] = useState<"visit" | "rx">("visit");
   useEffect(() => {
@@ -384,6 +387,9 @@ export function VisitEditor({ id }: { id: string }) {
               <input type="hidden" value={patientId} readOnly />
             )}
           </section>
+          {patient && state.settings.template === "obgyn" && (
+            <VisitCare patient={patient} date={visitDate} visitId={existing?.id} edit={setCareEditor} />
+          )}
           {patient && (
             <PatientJourney
               key={patient.id}
@@ -707,6 +713,9 @@ export function VisitEditor({ id }: { id: string }) {
           <ErrorNote message={error} />
         </div>
       </form>
+      {careEditor && patient && state.settings.template === "obgyn" && (
+        <CareForm patient={patient} editor={careEditor} close={() => setCareEditor(null)} />
+      )}
       {upload && existing && (
         <UploadForm
           patientId={patientId}

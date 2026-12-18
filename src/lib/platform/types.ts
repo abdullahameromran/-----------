@@ -1,5 +1,6 @@
 export type InstanceStatus = "trial" | "active" | "suspended" | "archived";
 export interface ClinicInstance {
+  template?: "general" | "obgyn";
   id: string;
   name: string;
   doctorName: string;

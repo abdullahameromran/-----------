@@ -52,7 +52,8 @@ test("exported Windows package runs independently offline and accepts only its s
       id,
       name: "عيادة تعمل دون إنترنت",
       doctorName: "د. اختبار الحزمة",
-      specialty: "طب الأسرة",
+      specialty: "نساء وتوليد",
+      template: "obgyn",
       contactName: "",
       phone: "",
       email: "",
@@ -232,6 +233,7 @@ test("exported Windows package runs independently offline and accepts only its s
     await expect(page).toHaveURL(new RegExp(`/c/${id}/dashboard$`));
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
     await expect(page.locator(".dr-loading")).toHaveCount(0);
+    await expect(page.getByText("تقويم الولادات", { exact: true })).toBeVisible();
     expect((await client.get("/api/admin/instances")).status()).toBe(403);
     expect(
       (

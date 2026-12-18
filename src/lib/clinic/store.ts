@@ -11,6 +11,7 @@ import {
   readJson,
 } from "@/lib/platform/filesystem";
 import type { ClinicInstance } from "@/lib/platform/types";
+import { careLabels, dueDate, isDelivery, outcomes, type CareRecord, type Pregnancy } from "./obstetrics";
 import {
   loadStructuredState,
   persistStructuredState,
@@ -24,6 +25,7 @@ import {
 export { ClinicError } from "@/lib/platform/errors";
 import {
   cairoToday,
+  addDays,
   appointmentStatuses,
   appointmentTypes,
   fileCategories,
@@ -176,6 +178,111 @@ function changed(before: object, after: object): string[] {
         JSON.stringify((after as Input)[key]),
   );
 }
+function careRecord(
+  input: Input, patient: Patient, existing: CareRecord | undefined, state: ClinicState, now: string,
+): CareRecord {
+  const kind = choice(input, "kind", Object.keys(careLabels) as CareRecord["kind"][]);
+  if (existing && existing.kind !== kind) throw new ClinicError("لا يمكن تغيير نوع السجل.");
+  const records = (state.obstetrics ?? []).filter(r => r.patientId === patient.id);
+  const base = {
+    id: existing?.id ?? randomUUID(), patientId: patient.id, notes: text(input, "notes", 5000),
+    createdAt: existing?.createdAt ?? now, updatedAt: now,
+  };
+  const today = cairoToday();
+  function pastDate(key: string, required = true) {
+    const date = validDate(text(input, key, 10), required);
+    if (date && (date > today || date < (patient.dateOfBirth || "1900-01-01")))
+      throw new ClinicError("تاريخ السجل يجب أن يقع بين تاريخ الميلاد واليوم.");
+    return date;
+  }
+  function validateLink(p: Pregnancy, type: "scan" | "postpartum", date: string) {
+    if (type === "postpartum") {
+      if (!isDelivery(p) || date < p.endDate)
+        throw new ClinicError("اربط المتابعة بولادة مسجّلة في نفس التاريخ أو قبله.");
+    } else {
+      const start = p.lmp || (p.manualDue && addDays(p.manualDue, -280));
+      if ((start && date < start) || (p.endDate && date > p.endDate))
+        throw new ClinicError("تاريخ متابعة الحمل خارج فترة الحمل المسجّلة.");
+    }
+  }
+  if (kind === "pregnancy") {
+    const outcome = choice(input, "outcome", Object.keys(outcomes) as Pregnancy["outcome"][]);
+    const pregnancy: Pregnancy = {
+      ...base, kind, outcome, lmp: pastDate("lmp", false),
+      manualDue: validDate(text(input, "manualDue", 10), false),
+      endDate: outcome === "active" ? "" : pastDate("endDate"),
+    };
+    const due = dueDate(pregnancy);
+    if (outcome === "active" && !due)
+      throw new ClinicError("أدخل أول يوم لآخر دورة أو موعد الولادة الذي حددته الطبيبة.");
+    if (pregnancy.endDate && pregnancy.endDate < pregnancy.lmp)
+      throw new ClinicError("تاريخ انتهاء الحمل يسبق آخر دورة.");
+    if (due && (due <= (pregnancy.lmp || patient.dateOfBirth || "1900-01-01") || due > addDays(today, 280)))
+      throw new ClinicError("راجعي موعد الولادة المتوقع وتاريخ آخر دورة.");
+    if (outcome === "active" && records.some(r => r.kind === "pregnancy" && r.outcome === "active" && r.id !== base.id))
+      throw new ClinicError("يوجد حمل جارٍ بالفعل. سجّلي نتيجته قبل بدء ملف حمل جديد.");
+    const from = pregnancy.lmp || (due && addDays(due, -280)) || pregnancy.endDate;
+    if (pregnancy.endDate && pregnancy.endDate < from)
+      throw new ClinicError("تاريخ انتهاء الحمل يسبق بدايته المقدّرة.");
+    for (const r of records) {
+      if (r.kind === "pregnancy" && r.id !== pregnancy.id) {
+        const otherDue = dueDate(r);
+        const otherFrom = r.lmp || (otherDue && addDays(otherDue, -280)) || r.endDate;
+        if (from <= (r.endDate || today) && otherFrom <= (pregnancy.endDate || today))
+          throw new ClinicError("فترة الحمل تتداخل مع حمل مسجّل. راجعي التواريخ.");
+      }
+      if ((r.kind === "scan" || r.kind === "postpartum") && r.pregnancyId === base.id)
+        validateLink(pregnancy, r.kind, r.date);
+    }
+    return pregnancy;
+  }
+  const date = pastDate("date");
+  const visitId = text(input, "visitId", 36);
+  const attachmentId = text(input, "attachmentId", 36);
+  if (visitId && !state.visits.some(v => v.id === visitId && v.patientId === patient.id))
+    throw new ClinicError("الزيارة غير مرتبطة بالمريضة.");
+  if (attachmentId && !state.attachments.some(f => f.id === attachmentId && f.patientId === patient.id && !f.archived))
+    throw new ClinicError("اختاري مرفقًا متاحًا في ملف المريضة.");
+  const entry = { ...base, date, visitId, attachmentId };
+  if (kind === "cycle") {
+    return {
+      ...entry, kind, regularity: choice(input, "regularity", ["", "منتظمة", "غير منتظمة"], ""),
+      length: input.length ? String(integer(input, "length", 1, 999)) : "",
+      duration: input.duration ? String(integer(input, "duration", 1, 999)) : "",
+    };
+  }
+  if (kind === "fertility") {
+    const tests = text(input, "tests", 3000);
+    const treatment = text(input, "treatment", 3000);
+    if (!tests && !treatment && !entry.notes && !attachmentId)
+      throw new ClinicError("أضيفي تفاصيل المتابعة أو تقريرًا.");
+    return { ...entry, kind, tests, treatment };
+  }
+  const pregnancyId = validId(input.pregnancyId);
+  const pregnancy = records.find(r => r.id === pregnancyId);
+  if (pregnancy?.kind !== "pregnancy") throw new ClinicError("ملف الحمل غير مرتبط بالمريضة.");
+  validateLink(pregnancy, kind, date);
+  if (kind === "postpartum") {
+    const assessment = text(input, "assessment", 3000);
+    const plan = text(input, "plan", 3000);
+    if (!assessment && !plan && !entry.notes && !attachmentId) throw new ClinicError("أضيفي تفاصيل متابعة الأم.");
+    return { ...entry, kind, pregnancyId, assessment, plan };
+  }
+  function metric(key: string) {
+    const value = text(input, key, 10);
+    if (value && (!/^\d{1,6}(\.\d{1,2})?$/.test(value) || Number(value) <= 0))
+      throw new ClinicError("أدخلي القياس كرقم موجب حتى منزلتين عشريتين.");
+    return value;
+  }
+  const readings = {
+    estimatedWeight: metric("estimatedWeight"), head: metric("head"), abdomen: metric("abdomen"),
+    femur: metric("femur"), heartbeat: metric("heartbeat"),
+  };
+  if (!Object.values(readings).some(Boolean) && !entry.notes && !attachmentId)
+    throw new ClinicError("أضيفي قياسًا أو ملاحظة أو مرفقًا للمتابعة.");
+  return { ...entry, ...readings, kind, pregnancyId, fetus: integer(input, "fetus", 1, 12) };
+}
+
 function patientFields(input: Input) {
   const dob = validDate(text(input, "dateOfBirth", 10), false);
   if (dob && (dob > cairoToday() || dob < "1900-01-01"))
@@ -241,8 +348,10 @@ export function readClinicState(instanceId = "local") {
 /** What the reception desk is allowed to see: no diagnoses, prescriptions, histories or audit trail. */
 export function viewFor(role: ClinicRole, state: ClinicState): ClinicState {
   if (role !== "reception") return state;
+  const privateFiles = new Set(state.obstetrics?.map(r => "attachmentId" in r ? r.attachmentId : ""));
   return {
     ...state,
+    obstetrics: undefined,
     patients: state.patients.map((patient) => ({
       ...patient,
       bloodType: "",
@@ -261,7 +370,7 @@ export function viewFor(role: ClinicRole, state: ClinicState): ClinicState {
       vitals: { bloodPressure: "", pulse: "", temperature: "", weight: "", height: "" },
       medications: [],
     })),
-    attachments: state.attachments.map((attachment) => ({ ...attachment, notes: "" })),
+    attachments: state.attachments.filter(f => !privateFiles.has(f.id)).map((attachment) => ({ ...attachment, notes: "" })),
     activity: [],
   };
 }
@@ -462,6 +571,22 @@ export function executeAction(
         patientId: appointment.patientId,
         description: `تغيير حالة الموعد من ${old} إلى ${appointmentStatuses[status]}`,
         changes: ["status"],
+      });
+    } else if (action === "obstetrics.save") {
+      if (state.settings.template !== "obgyn")
+        throw new ClinicError("هذه الأدوات متاحة في نسخة النساء والتوليد فقط.", 403);
+      const patient = patientById(state, input.patientId);
+      const records = state.obstetrics ??= [];
+      const existing = input.id ? records.find(r => r.id === validId(input.id) && r.patientId === patient.id) : undefined;
+      if (input.id && !existing) throw new ClinicError("السجل غير موجود في ملف المريضة.", 404);
+      if (existing) checkVersion(existing, input);
+      const record = careRecord(input, patient, existing, state, now);
+      if (existing) records[records.indexOf(existing)] = record;
+      else records.unshift(record);
+      audit(state, {
+        action, entityType: "obstetrics", entityId: record.id, patientId: patient.id,
+        description: `${existing ? "تعديل" : "إضافة"} ${careLabels[record.kind]} • ${patient.name}`,
+        changes: existing ? changed(existing, record) : [],
       });
     } else if (action === "visit.save") {
       const patient = patientById(state, input.patientId);
@@ -681,6 +806,7 @@ export function executeAction(
       )
         throw new ClinicError("اختر يوم عمل واحدًا على الأقل.");
       state.settings = {
+        template: before.template,
         doctorName: text(input, "doctorName", 120, true),
         specialty: text(input, "specialty", 120, true),
         clinicName: text(input, "clinicName", 160, true),

@@ -26,7 +26,7 @@ export function PatientForm({
   onCreated?: (patient: Patient) => void;
   onClose: () => void;
 }) {
-  const { action, notify, today, medical } = useClinic();
+  const { action, notify, today, medical, state } = useClinic();
   const router = useRouter();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -107,7 +107,7 @@ export function PatientForm({
               />
             </Field>
             <Field label="النوع" required>
-              <select name="gender" defaultValue={patient?.gender || "male"}>
+              <select name="gender" defaultValue={patient?.gender || (state?.settings.template === "obgyn" ? "female" : "male")}>
                 <option value="male">ذكر</option>
                 <option value="female">أنثى</option>
               </select>

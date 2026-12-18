@@ -63,6 +63,15 @@ export function snapshotFiles(state: ClinicState): Map<string, string> {
     files.set(`patients/${patient.id}/profile.json`, json(patient));
     indexes.patients.push({ id: patient.id });
   }
+  if (state.settings.template === "obgyn") {
+    indexes.obstetrics = [];
+    for (const record of state.obstetrics ?? []) {
+      recordId(record.id);
+      recordId(record.patientId);
+      files.set(`patients/${record.patientId}/obstetrics/${record.id}.json`, json(record));
+      indexes.obstetrics.push({ id: record.id, patientId: record.patientId });
+    }
+  }
   for (const appointment of state.appointments) {
     recordId(appointment.id);
     files.set(`appointments/${appointment.id}.json`, json(appointment));
@@ -139,8 +148,11 @@ export async function loadStructuredState(id: string): Promise<ClinicState> {
       "صيغة بيانات النسخة غير مدعومة. تم الاحتفاظ بها دون تغيير.",
       500,
     );
+  const settings = await readJson<ClinicState["settings"]>(path.join(directory, "settings.json"));
+  const names = ["patients", "appointments", "visits", "attachments", "activity", "payments"];
+  if (settings.template === "obgyn") names.push("obstetrics");
   const indexes = await Promise.all(
-    ["patients", "appointments", "visits", "attachments", "activity", "payments"].map(
+    names.map(
       async (name) => {
         const target = path.join(directory, "indexes", `${name}.json`);
         // Installs created before billing have no payments index yet.
@@ -174,9 +186,8 @@ export async function loadStructuredState(id: string): Promise<ClinicState> {
   const read = <T>(relative: string) =>
     readJson<T>(path.join(directory, relative));
   try {
-    const [settings, patients, appointments, visits, attachments, activity, payments] =
+    const [patients, appointments, visits, attachments, activity, payments, obstetrics] =
       await Promise.all([
-        read<ClinicState["settings"]>("settings.json"),
         boundedMap(indexes[0], (entry) =>
           read<ClinicState["patients"][number]>(
             `patients/${entry.id}/profile.json`,
@@ -207,6 +218,14 @@ export async function loadStructuredState(id: string): Promise<ClinicState> {
             `patients/${entry.patientId}/payments/${entry.id}.json`,
           ),
         ),
+        boundedMap(indexes[6] ?? [], async (entry) => {
+          const record = await read<import("@/lib/clinic/obstetrics").CareRecord>(
+            `patients/${recordId(entry.patientId ?? "")}/obstetrics/${entry.id}.json`,
+          );
+          if (record.id !== entry.id || record.patientId !== entry.patientId)
+            throw new ClinicError("بيانات سجل النساء والتوليد غير متطابقة.", 500);
+          return record;
+        }),
       ]);
     return {
       version: 1,
@@ -214,6 +233,7 @@ export async function loadStructuredState(id: string): Promise<ClinicState> {
       createdAt: meta.createdAt,
       updatedAt: meta.updatedAt,
       settings: { ...settings, fees: { ...defaultFees, ...settings.fees } },
+      ...(settings.template === "obgyn" ? { obstetrics } : {}),
       patients,
       appointments,
       visits,
